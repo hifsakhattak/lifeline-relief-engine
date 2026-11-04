@@ -1,0 +1,6 @@
+Group number: 65
+
+Name             Roll number   Section
+Adina Ahmad      24I-2594      DS-A
+Hifsa Khattak    24I-2511      DS-A
+Khadija Bhatti   24I-2606      DS-A
