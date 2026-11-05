@@ -1,7 +1,3 @@
-# make_tests.py - builds the validator test copies (written up by Adina Ahmad).
-# Cases 65-03 and 65-24 are copied unchanged (they must PASS), then broken in 8 different
-# ways, one mistake per copy, plus one copy each with 6 mistakes at once.
-# manifest.txt says which rule (V1-V8) must catch each broken copy.
 # LIFELINE Iteration 1: Approach Note (Group 65)
 
 Adina Ahmad (24I-2594), Hifsa Khattak (24I-2511), Khadija Bhatti (24I-2606), section DS-A. Every number in `cases.xlsx` comes from `python generator/generate.py --seed 65`. Each module of each case gets its own random generator, seeded with the text `LIFELINE|65|<case>|<module>`. Because of this, a retry in one module never changes the numbers of another module, and running the generator again gives the same data.
