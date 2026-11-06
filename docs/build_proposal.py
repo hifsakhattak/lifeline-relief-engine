@@ -53,7 +53,7 @@ ROWS = [
      "In: n windows [start, finish) with a value. Out: pairwise compatible windows (touching allowed) with (a) the most windows, (b) the most total value.",
      "1) Earliest finish first: O(n log n).<br/>2) Weighted DP + binary search: O(n log n).<br/>3) DP without search: O(n<super>2</super>).<br/>4) All subsets: O(2<super>n</super> n).",
      "<b>Primary:</b> earliest-finish greedy for (a); weighted DP + binary search for (b).<br/><b>Baseline:</b> all subsets on tier S; highest-value-first greedy for (b).",
-     "<b>Data:</b> up to 1,293 windows in 1,440 minutes; cyclone windows overlap far more than 2 others each. "
+     "<b>Data:</b> up to 1,293 windows in 1,440 minutes; on average a cyclone window overlaps far more than 2 others. "
      "<b>Assumption:</b> compatible means start &gt;= finish of the previous one; ties by window_id. "
      "<b>Fails when:</b> the count greedy is used for (b), since it ignores value; or if windows needed travel time between them (the sort by finish no longer works)."],
     ["<b>D. Emergency queue</b>",
@@ -88,7 +88,7 @@ ROWS = [
      "Chain: 1) All bracketings (Catalan, exponential). 2) Interval DP: O(n<super>3</super>). 3) Left to right: O(n).<br/>"
      "Drum: 4) All cuts: O(2<super>L-1</super>). 5) DP: O(L<super>2</super>). 6) Best price per metre greedy: O(L log L).",
      "<b>Primary:</b> interval DP with a split table; drum DP.<br/><b>Baseline:</b> left-to-right product; price-per-metre greedy; all cuts on tier S (claims).",
-     "<b>Data:</b> n &lt;= 300 gives about n<super>3</super>/6 = 4.5 x 10<super>6</super> steps; L &lt;= 2,000 gives 2 x 10<super>6</super>. Dims alternate narrow (2-20) and wide (40-100), so the order matters; "
+     "<b>Data:</b> n &lt;= 300 gives about n<super>3</super>/6 = 4.5 x 10<super>6</super> steps; L &lt;= 2,000 gives 2 x 10<super>6</super>. Dims are a random mix of narrow (2-20) and wide (40-100), so the order matters; "
      "some lengths are bargains, so greedy can lose. <b>Assumption:</b> p x q times q x r costs pqr. "
      "<b>Fails when:</b> n reaches tens of thousands (n<super>3</super> too slow)."],
     ["<b>H. Hard planning questions</b>",
@@ -106,7 +106,7 @@ ROWS = [
      "Pair: 1) All pairs: O(n<super>2</super>). 2) Divide and conquer: O(n log n). 3) Grid hashing: O(n) expected.<br/>"
      "Product: 4) Schoolbook: O(d<super>2</super>). 5) Karatsuba: O(d<super>1.585</super>).",
      "<b>Primary:</b> divide and conquer; Karatsuba.<br/><b>Baseline:</b> all pairs; schoolbook multiplication. Python's own big-integer product is used only to check answers.",
-     "<b>Data:</b> sites are clustered (75% near camps), up to 255 per case and more after pooling; coordinates are integers, so squared distances are exact. "
+     "<b>Data:</b> sites are clustered (about 75% near camps), up to 255 per case and more after pooling; coordinates are integers, so squared distances are exact. "
      "Serials have 8 digits, so d = 8 x (serials used), up to about 14,000 in 65-46. <b>Assumption:</b> all points distinct. "
      "<b>Fails when:</b> inputs are small; below a cut-off both fast methods are slower than the simple ones."],
 ]
