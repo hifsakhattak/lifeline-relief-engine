@@ -1,0 +1,523 @@
+LIFELINE - Iteration 1 - validation report
+==============================================================================
+
+PART 1. Validator on cases.xlsx
+------------------------------------------------------------------------------
+Validating cases.xlsx
+variety: greedy-gap S cases 14, fewest-roads-gap S cases 13, M/L rule ratios low/mid/high 7/12/7
+case 65-00 (tier S, study 1): PASS
+case 65-01 (tier S, study 2): PASS
+case 65-02 (tier S, study 3): PASS
+case 65-03 (tier S, study 4): PASS
+case 65-04 (tier S, study 5): PASS
+case 65-05 (tier S, study 6): PASS
+case 65-06 (tier S, study 1): PASS
+case 65-07 (tier S, study 2): PASS
+case 65-08 (tier S, study 3): PASS
+case 65-09 (tier S, study 4): PASS
+case 65-10 (tier S, study 5): PASS
+case 65-11 (tier S, study 6): PASS
+case 65-12 (tier S, study 1): PASS
+case 65-13 (tier S, study 2): PASS
+case 65-14 (tier S, study 3): PASS
+case 65-15 (tier S, study 4): PASS
+case 65-16 (tier S, study 5): PASS
+case 65-17 (tier S, study 6): PASS
+case 65-18 (tier S, study 1): PASS
+case 65-19 (tier S, study 2): PASS
+case 65-20 (tier M, study 3): PASS
+case 65-21 (tier M, study 4): PASS
+case 65-22 (tier M, study 5): PASS
+case 65-23 (tier M, study 6): PASS
+case 65-24 (tier M, study 1): PASS
+case 65-25 (tier M, study 2): PASS
+case 65-26 (tier M, study 3): PASS
+case 65-27 (tier M, study 4): PASS
+case 65-28 (tier M, study 5): PASS
+case 65-29 (tier M, study 6): PASS
+case 65-30 (tier M, study 1): PASS
+case 65-31 (tier M, study 2): PASS
+case 65-32 (tier M, study 3): PASS
+case 65-33 (tier M, study 4): PASS
+case 65-34 (tier M, study 5): PASS
+case 65-35 (tier M, study 6): PASS
+case 65-36 (tier M, study 1): PASS
+case 65-37 (tier M, study 2): PASS
+case 65-38 (tier M, study 3): PASS
+case 65-39 (tier M, study 4): PASS
+case 65-40 (tier L, study 5): PASS
+case 65-41 (tier L, study 6): PASS
+case 65-42 (tier L, study 1): PASS
+case 65-43 (tier L, study 2): PASS
+case 65-44 (tier L, study 3): PASS
+case 65-45 (tier L, study 4): PASS
+case 65-46 (tier X, study 5): PASS
+case 65-47 (tier X, study 6): PASS
+case 65-48 (tier X, study 1): PASS
+case 65-49 (tier X, study 2): PASS
+workbook: PASS
+Summary by check category:
+  V1 sheets, headers, sort order, case ids, tier and scenario       PASS
+  V2 sizes and values inside their ranges                           PASS
+  V3 unique / consecutive ids and valid references                  PASS
+  V4 network connected before closures; waves disjoint and sized    PASS
+  V5 pattern counts, edit_bound, log parts, tier-S claims           PASS
+  V6 planted tour, cover, assignment and ration selection           PASS
+  V7 signature rules (cases 0-45) and variety rules                 PASS
+  V8 trap rules (cases 46-49)                                       PASS
+RESULT: PASS (50/50 cases pass, 0 workbook problems)
+
+Part 1 verdict: PASS - all 50 cases and all workbook checks pass
+
+==============================================================================
+PART 2. Validator on the test copies in validator/tests/
+Valid copies must PASS. Broken copies must FAIL, and the failure must include
+every rule listed for that copy.
+------------------------------------------------------------------------------
+valid_case_03.xlsx
+  what was changed : unchanged copy of case 65-03
+  must be caught by: PASS
+  validator output:
+    Validating valid_case_03.xlsx (partial)
+    case 65-03 (tier S, study 4): PASS
+    workbook: PASS
+    Summary by check category:
+      V1 sheets, headers, sort order, case ids, tier and scenario       PASS
+      V2 sizes and values inside their ranges                           PASS
+      V3 unique / consecutive ids and valid references                  PASS
+      V4 network connected before closures; waves disjoint and sized    PASS
+      V5 pattern counts, edit_bound, log parts, tier-S claims           PASS
+      V6 planted tour, cover, assignment and ration selection           PASS
+      V7 signature rules (cases 0-45) and variety rules                 PASS
+      V8 trap rules (cases 46-49)                                       PASS
+    RESULT: PASS (1/1 cases pass, 0 workbook problems)
+  => PASS (accepted, as expected)
+
+case_03_broken_1_weight_out_of_range.xlsx
+  what was changed : crate 1 weighs 25 kg (allowed 1..20)
+  must be caught by: V2
+  validator output:
+    Validating case_03_broken_1_weight_out_of_range.xlsx (partial)
+    case 65-03 (tier S, study 4): FAIL
+        [V2] sheet crates: crate 1: weight 25 outside 1..20
+        [V5] sheet claims: claim cargo_opt = 422 but the optimum is 364
+    workbook: PASS
+    Summary by check category:
+      V1 sheets, headers, sort order, case ids, tier and scenario       PASS
+      V2 sizes and values inside their ranges                           FAIL (1 problems in 1 cases)
+      V3 unique / consecutive ids and valid references                  PASS
+      V4 network connected before closures; waves disjoint and sized    PASS
+      V5 pattern counts, edit_bound, log parts, tier-S claims           FAIL (1 problems in 1 cases)
+      V6 planted tour, cover, assignment and ration selection           PASS
+      V7 signature rules (cases 0-45) and variety rules                 PASS
+      V8 trap rules (cases 46-49)                                       PASS
+    RESULT: FAIL (0/1 cases pass, 0 workbook problems)
+  => REJECTED for V2 (as expected)
+
+case_03_broken_2_road_to_missing_location.xlsx
+  what was changed : road 0 ends at a location that does not exist
+  must be caught by: V3
+  validator output:
+    Validating case_03_broken_2_road_to_missing_location.xlsx (partial)
+    case 65-03 (tier S, study 4): FAIL
+        [V3] sheet roads: road 0: end 8-15 is not a location
+    workbook: PASS
+    Summary by check category:
+      V1 sheets, headers, sort order, case ids, tier and scenario       PASS
+      V2 sizes and values inside their ranges                           PASS
+      V3 unique / consecutive ids and valid references                  FAIL (1 problems in 1 cases)
+      V4 network connected before closures; waves disjoint and sized    PASS
+      V5 pattern counts, edit_bound, log parts, tier-S claims           PASS
+      V6 planted tour, cover, assignment and ration selection           PASS
+      V7 signature rules (cases 0-45) and variety rules                 PASS
+      V8 trap rules (cases 46-49)                                       PASS
+    RESULT: FAIL (0/1 cases pass, 0 workbook problems)
+  => REJECTED for V3 (as expected)
+
+case_03_broken_3_wrong_pattern_count.xlsx
+  what was changed : pattern 0 count is one more than the real count
+  must be caught by: V5
+  validator output:
+    Validating case_03_broken_3_wrong_pattern_count.xlsx (partial)
+    case 65-03 (tier S, study 4): FAIL
+        [V5] sheet radio_patterns: pattern 0 count 2 but log has 1
+    workbook: PASS
+    Summary by check category:
+      V1 sheets, headers, sort order, case ids, tier and scenario       PASS
+      V2 sizes and values inside their ranges                           PASS
+      V3 unique / consecutive ids and valid references                  PASS
+      V4 network connected before closures; waves disjoint and sized    PASS
+      V5 pattern counts, edit_bound, log parts, tier-S claims           FAIL (1 problems in 1 cases)
+      V6 planted tour, cover, assignment and ration selection           PASS
+      V7 signature rules (cases 0-45) and variety rules                 PASS
+      V8 trap rules (cases 46-49)                                       PASS
+    RESULT: FAIL (0/1 cases pass, 0 workbook problems)
+  => REJECTED for V5 (as expected)
+
+case_03_broken_4_wrong_cargo_claim.xlsx
+  what was changed : claimed best cargo value is 5 too high
+  must be caught by: V5
+  validator output:
+    Validating case_03_broken_4_wrong_cargo_claim.xlsx (partial)
+    case 65-03 (tier S, study 4): FAIL
+        [V5] sheet claims: claim cargo_opt = 427 but the optimum is 422
+    workbook: PASS
+    Summary by check category:
+      V1 sheets, headers, sort order, case ids, tier and scenario       PASS
+      V2 sizes and values inside their ranges                           PASS
+      V3 unique / consecutive ids and valid references                  PASS
+      V4 network connected before closures; waves disjoint and sized    PASS
+      V5 pattern counts, edit_bound, log parts, tier-S claims           FAIL (1 problems in 1 cases)
+      V6 planted tour, cover, assignment and ration selection           PASS
+      V7 signature rules (cases 0-45) and variety rules                 PASS
+      V8 trap rules (cases 46-49)                                       PASS
+    RESULT: FAIL (0/1 cases pass, 0 workbook problems)
+  => REJECTED for V5 (as expected)
+
+case_03_broken_5_wrong_tour_length.xlsx
+  what was changed : tour_length is 1 more than the planted tour
+  must be caught by: V6
+  validator output:
+    Validating case_03_broken_5_wrong_tour_length.xlsx (partial)
+    case 65-03 (tier S, study 4): FAIL
+        [V6] sheet tour: tour_length 3081 but planted tour has length 3080
+    workbook: PASS
+    Summary by check category:
+      V1 sheets, headers, sort order, case ids, tier and scenario       PASS
+      V2 sizes and values inside their ranges                           PASS
+      V3 unique / consecutive ids and valid references                  PASS
+      V4 network connected before closures; waves disjoint and sized    PASS
+      V5 pattern counts, edit_bound, log parts, tier-S claims           PASS
+      V6 planted tour, cover, assignment and ration selection           FAIL (1 problems in 1 cases)
+      V7 signature rules (cases 0-45) and variety rules                 PASS
+      V8 trap rules (cases 46-49)                                       PASS
+    RESULT: FAIL (0/1 cases pass, 0 workbook problems)
+  => REJECTED for V6 (as expected)
+
+case_03_broken_6_assignment_breaks_rule.xlsx
+  what was changed : planted switches make safety rule 1 false
+  must be caught by: V6
+  validator output:
+    Validating case_03_broken_6_assignment_breaks_rule.xlsx (partial)
+    case 65-03 (tier S, study 4): FAIL
+        [V6] sheet safety_planted: planted assignment breaks rule 1
+        [V6] sheet safety_planted: planted assignment breaks rule 11
+    workbook: PASS
+    Summary by check category:
+      V1 sheets, headers, sort order, case ids, tier and scenario       PASS
+      V2 sizes and values inside their ranges                           PASS
+      V3 unique / consecutive ids and valid references                  PASS
+      V4 network connected before closures; waves disjoint and sized    PASS
+      V5 pattern counts, edit_bound, log parts, tier-S claims           PASS
+      V6 planted tour, cover, assignment and ration selection           FAIL (2 problems in 1 cases)
+      V7 signature rules (cases 0-45) and variety rules                 PASS
+      V8 trap rules (cases 46-49)                                       PASS
+    RESULT: FAIL (0/1 cases pass, 0 workbook problems)
+  => REJECTED for V6 (as expected)
+
+case_03_broken_7_rare_crates_removed.xlsx
+  what was changed : all rare crates turned into food (study 4 needs 10% rare)
+  must be caught by: V7
+  validator output:
+    Validating case_03_broken_7_rare_crates_removed.xlsx (partial)
+    case 65-03 (tier S, study 4): FAIL
+        [V7] sheet signature rules (all sheets of the case): study 4: rare crates below 10%
+    workbook: PASS
+    Summary by check category:
+      V1 sheets, headers, sort order, case ids, tier and scenario       PASS
+      V2 sizes and values inside their ranges                           PASS
+      V3 unique / consecutive ids and valid references                  PASS
+      V4 network connected before closures; waves disjoint and sized    PASS
+      V5 pattern counts, edit_bound, log parts, tier-S claims           PASS
+      V6 planted tour, cover, assignment and ration selection           PASS
+      V7 signature rules (cases 0-45) and variety rules                 FAIL (1 problems in 1 cases)
+      V8 trap rules (cases 46-49)                                       PASS
+    RESULT: FAIL (0/1 cases pass, 0 workbook problems)
+  => REJECTED for V7 (as expected)
+
+case_03_broken_8_renamed_header.xlsx
+  what was changed : header road_no of sheet waves renamed
+  must be caught by: V1
+  validator output:
+    Validating case_03_broken_8_renamed_header.xlsx (partial)
+    case 65-03 (tier S, study 4): FAIL
+        [V2] sheet waves: 0 closure waves, expected 2..5
+    workbook: FAIL
+        [V1] sheet waves: header ['case_id', 'wave_no', 'road_no_x'] != ['case_id', 'wave_no', 'road_no']
+    Summary by check category:
+      V1 sheets, headers, sort order, case ids, tier and scenario       FAIL (1 problems in 0 cases, plus workbook-level)
+      V2 sizes and values inside their ranges                           FAIL (1 problems in 1 cases)
+      V3 unique / consecutive ids and valid references                  PASS
+      V4 network connected before closures; waves disjoint and sized    PASS
+      V5 pattern counts, edit_bound, log parts, tier-S claims           PASS
+      V6 planted tour, cover, assignment and ration selection           PASS
+      V7 signature rules (cases 0-45) and variety rules                 PASS
+      V8 trap rules (cases 46-49)                                       PASS
+    RESULT: FAIL (0/1 cases pass, 1 workbook problems)
+  => REJECTED for V1 (as expected)
+
+case_03_broken_multi_6_faults.xlsx
+  what was changed : 6 faults together: weight_out_of_range, road_to_missing_location, wrong_pattern_count, wrong_cargo_claim, wrong_tour_length, rare_crates_removed
+  must be caught by: V2,V3,V5,V6,V7
+  validator output:
+    Validating case_03_broken_multi_6_faults.xlsx (partial)
+    case 65-03 (tier S, study 4): FAIL
+        [V2] sheet crates: crate 1: weight 25 outside 1..20
+        [V3] sheet roads: road 0: end 8-15 is not a location
+        [V5] sheet radio_patterns: pattern 0 count 2 but log has 1
+        [V6] sheet tour: tour_length 3081 but planted tour has length 3080
+        [V5] sheet claims: claim cargo_opt = 427 but the optimum is 364
+        [V7] sheet signature rules (all sheets of the case): study 4: rare crates below 10%
+    workbook: PASS
+    Summary by check category:
+      V1 sheets, headers, sort order, case ids, tier and scenario       PASS
+      V2 sizes and values inside their ranges                           FAIL (1 problems in 1 cases)
+      V3 unique / consecutive ids and valid references                  FAIL (1 problems in 1 cases)
+      V4 network connected before closures; waves disjoint and sized    PASS
+      V5 pattern counts, edit_bound, log parts, tier-S claims           FAIL (2 problems in 1 cases)
+      V6 planted tour, cover, assignment and ration selection           FAIL (1 problems in 1 cases)
+      V7 signature rules (cases 0-45) and variety rules                 FAIL (1 problems in 1 cases)
+      V8 trap rules (cases 46-49)                                       PASS
+    RESULT: FAIL (0/1 cases pass, 0 workbook problems)
+  => REJECTED for V2,V3,V5,V6,V7 (as expected)
+
+valid_case_24.xlsx
+  what was changed : unchanged copy of case 65-24
+  must be caught by: PASS
+  validator output:
+    Validating valid_case_24.xlsx (partial)
+    case 65-24 (tier M, study 1): PASS
+    workbook: PASS
+    Summary by check category:
+      V1 sheets, headers, sort order, case ids, tier and scenario       PASS
+      V2 sizes and values inside their ranges                           PASS
+      V3 unique / consecutive ids and valid references                  PASS
+      V4 network connected before closures; waves disjoint and sized    PASS
+      V5 pattern counts, edit_bound, log parts, tier-S claims           PASS
+      V6 planted tour, cover, assignment and ration selection           PASS
+      V7 signature rules (cases 0-45) and variety rules                 PASS
+      V8 trap rules (cases 46-49)                                       PASS
+    RESULT: PASS (1/1 cases pass, 0 workbook problems)
+  => PASS (accepted, as expected)
+
+case_24_broken_1_road_in_two_waves.xlsx
+  what was changed : one road is closed in two different waves
+  must be caught by: V4
+  validator output:
+    Validating case_24_broken_1_road_in_two_waves.xlsx (partial)
+    case 65-24 (tier M, study 1): FAIL
+        [V4] sheet waves: road 30 is in more than one wave
+    workbook: PASS
+    Summary by check category:
+      V1 sheets, headers, sort order, case ids, tier and scenario       PASS
+      V2 sizes and values inside their ranges                           PASS
+      V3 unique / consecutive ids and valid references                  PASS
+      V4 network connected before closures; waves disjoint and sized    FAIL (1 problems in 1 cases)
+      V5 pattern counts, edit_bound, log parts, tier-S claims           PASS
+      V6 planted tour, cover, assignment and ration selection           PASS
+      V7 signature rules (cases 0-45) and variety rules                 PASS
+      V8 trap rules (cases 46-49)                                       PASS
+    RESULT: FAIL (0/1 cases pass, 0 workbook problems)
+  => REJECTED for V4 (as expected)
+
+case_24_broken_2_network_disconnected.xlsx
+  what was changed : the only road of a dead-end location removed
+  must be caught by: V4
+  validator output:
+    Validating case_24_broken_2_network_disconnected.xlsx (partial)
+    case 65-24 (tier M, study 1): FAIL
+        [V4] sheet roads: network is not connected before closures
+    workbook: PASS
+    Summary by check category:
+      V1 sheets, headers, sort order, case ids, tier and scenario       PASS
+      V2 sizes and values inside their ranges                           PASS
+      V3 unique / consecutive ids and valid references                  PASS
+      V4 network connected before closures; waves disjoint and sized    FAIL (1 problems in 1 cases)
+      V5 pattern counts, edit_bound, log parts, tier-S claims           PASS
+      V6 planted tour, cover, assignment and ration selection           PASS
+      V7 signature rules (cases 0-45) and variety rules                 PASS
+      V8 trap rules (cases 46-49)                                       PASS
+    RESULT: FAIL (0/1 cases pass, 0 workbook problems)
+  => REJECTED for V4 (as expected)
+
+case_24_broken_3_edit_bound_too_small.xlsx
+  what was changed : edit_bound is 1 below the true edit distance
+  must be caught by: V5
+  validator output:
+    Validating case_24_broken_3_edit_bound_too_small.xlsx (partial)
+    case 65-24 (tier M, study 1): FAIL
+        [V5] sheet radio_reports: edit_bound 10 not in [true distance 11, 107]
+    workbook: PASS
+    Summary by check category:
+      V1 sheets, headers, sort order, case ids, tier and scenario       PASS
+      V2 sizes and values inside their ranges                           PASS
+      V3 unique / consecutive ids and valid references                  PASS
+      V4 network connected before closures; waves disjoint and sized    PASS
+      V5 pattern counts, edit_bound, log parts, tier-S claims           FAIL (1 problems in 1 cases)
+      V6 planted tour, cover, assignment and ration selection           PASS
+      V7 signature rules (cases 0-45) and variety rules                 PASS
+      V8 trap rules (cases 46-49)                                       PASS
+    RESULT: FAIL (0/1 cases pass, 0 workbook problems)
+  => REJECTED for V5 (as expected)
+
+case_24_broken_4_tick_decreases.xlsx
+  what was changed : alarm 6 gets a tick later than every other alarm, so ticks go down at alarm 7
+  must be caught by: V2
+  validator output:
+    Validating case_24_broken_4_tick_decreases.xlsx (partial)
+    case 65-24 (tier M, study 1): FAIL
+        [V2] sheet incidents: alarm 7: tick decreases
+    workbook: PASS
+    Summary by check category:
+      V1 sheets, headers, sort order, case ids, tier and scenario       PASS
+      V2 sizes and values inside their ranges                           FAIL (1 problems in 1 cases)
+      V3 unique / consecutive ids and valid references                  PASS
+      V4 network connected before closures; waves disjoint and sized    PASS
+      V5 pattern counts, edit_bound, log parts, tier-S claims           PASS
+      V6 planted tour, cover, assignment and ration selection           PASS
+      V7 signature rules (cases 0-45) and variety rules                 PASS
+      V8 trap rules (cases 46-49)                                       PASS
+    RESULT: FAIL (0/1 cases pass, 0 workbook problems)
+  => REJECTED for V2 (as expected)
+
+case_24_broken_5_cover_misses_edges.xlsx
+  what was changed : one node removed from the planted sensor cover
+  must be caught by: V6
+  validator output:
+    Validating case_24_broken_5_cover_misses_edges.xlsx (partial)
+    case 65-24 (tier M, study 1): FAIL
+        [V6] sheet sensor_cover: sensor_cover has 5 nodes, sensor_k = 6
+        [V6] sheet sensor_cover: planted cover misses edge 1-2
+    workbook: PASS
+    Summary by check category:
+      V1 sheets, headers, sort order, case ids, tier and scenario       PASS
+      V2 sizes and values inside their ranges                           PASS
+      V3 unique / consecutive ids and valid references                  PASS
+      V4 network connected before closures; waves disjoint and sized    PASS
+      V5 pattern counts, edit_bound, log parts, tier-S claims           PASS
+      V6 planted tour, cover, assignment and ration selection           FAIL (2 problems in 1 cases)
+      V7 signature rules (cases 0-45) and variety rules                 PASS
+      V8 trap rules (cases 46-49)                                       PASS
+    RESULT: FAIL (0/1 cases pass, 0 workbook problems)
+  => REJECTED for V6 (as expected)
+
+case_24_broken_6_food_water_below_55pct.xlsx
+  what was changed : food and water crates turned into medicine (study 1)
+  must be caught by: V7
+  validator output:
+    Validating case_24_broken_6_food_water_below_55pct.xlsx (partial)
+    case 65-24 (tier M, study 1): FAIL
+        [V7] sheet signature rules (all sheets of the case): study 1: food+water crates below 55%
+    workbook: PASS
+    Summary by check category:
+      V1 sheets, headers, sort order, case ids, tier and scenario       PASS
+      V2 sizes and values inside their ranges                           PASS
+      V3 unique / consecutive ids and valid references                  PASS
+      V4 network connected before closures; waves disjoint and sized    PASS
+      V5 pattern counts, edit_bound, log parts, tier-S claims           PASS
+      V6 planted tour, cover, assignment and ration selection           PASS
+      V7 signature rules (cases 0-45) and variety rules                 FAIL (1 problems in 1 cases)
+      V8 trap rules (cases 46-49)                                       PASS
+    RESULT: FAIL (0/1 cases pass, 0 workbook problems)
+  => REJECTED for V7 (as expected)
+
+case_24_broken_7_duplicate_serial.xlsx
+  what was changed : crate 2 gets the same serial as crate 1
+  must be caught by: V3
+  validator output:
+    Validating case_24_broken_7_duplicate_serial.xlsx (partial)
+    case 65-24 (tier M, study 1): FAIL
+        [V3] sheet crates: serials are not distinct
+    workbook: PASS
+    Summary by check category:
+      V1 sheets, headers, sort order, case ids, tier and scenario       PASS
+      V2 sizes and values inside their ranges                           PASS
+      V3 unique / consecutive ids and valid references                  FAIL (1 problems in 1 cases)
+      V4 network connected before closures; waves disjoint and sized    PASS
+      V5 pattern counts, edit_bound, log parts, tier-S claims           PASS
+      V6 planted tour, cover, assignment and ration selection           PASS
+      V7 signature rules (cases 0-45) and variety rules                 PASS
+      V8 trap rules (cases 46-49)                                       PASS
+    RESULT: FAIL (0/1 cases pass, 0 workbook problems)
+  => REJECTED for V3 (as expected)
+
+case_24_broken_8_bad_log_symbol.xlsx
+  what was changed : a lower-case x put into the radio log
+  must be caught by: V2
+  validator output:
+    Validating case_24_broken_8_bad_log_symbol.xlsx (partial)
+    case 65-24 (tier M, study 1): FAIL
+        [V2] sheet radio_log: log has symbols outside the alphabet: ['x']
+    workbook: PASS
+    Summary by check category:
+      V1 sheets, headers, sort order, case ids, tier and scenario       PASS
+      V2 sizes and values inside their ranges                           FAIL (1 problems in 1 cases)
+      V3 unique / consecutive ids and valid references                  PASS
+      V4 network connected before closures; waves disjoint and sized    PASS
+      V5 pattern counts, edit_bound, log parts, tier-S claims           PASS
+      V6 planted tour, cover, assignment and ration selection           PASS
+      V7 signature rules (cases 0-45) and variety rules                 PASS
+      V8 trap rules (cases 46-49)                                       PASS
+    RESULT: FAIL (0/1 cases pass, 0 workbook problems)
+  => REJECTED for V2 (as expected)
+
+case_24_broken_multi_6_faults.xlsx
+  what was changed : 6 faults together: road_in_two_waves, edit_bound_too_small, tick_decreases, cover_misses_edges, food_water_below_55pct, duplicate_serial
+  must be caught by: V2,V3,V4,V5,V6,V7
+  validator output:
+    Validating case_24_broken_multi_6_faults.xlsx (partial)
+    case 65-24 (tier M, study 1): FAIL
+        [V3] sheet crates: serials are not distinct
+        [V4] sheet waves: road 30 is in more than one wave
+        [V5] sheet radio_reports: edit_bound 10 not in [true distance 11, 107]
+        [V2] sheet incidents: alarm 7: tick decreases
+        [V6] sheet sensor_cover: sensor_cover has 5 nodes, sensor_k = 6
+        [V6] sheet sensor_cover: planted cover misses edge 1-2
+        [V7] sheet signature rules (all sheets of the case): study 1: food+water crates below 55%
+    workbook: PASS
+    Summary by check category:
+      V1 sheets, headers, sort order, case ids, tier and scenario       PASS
+      V2 sizes and values inside their ranges                           FAIL (1 problems in 1 cases)
+      V3 unique / consecutive ids and valid references                  FAIL (1 problems in 1 cases)
+      V4 network connected before closures; waves disjoint and sized    FAIL (1 problems in 1 cases)
+      V5 pattern counts, edit_bound, log parts, tier-S claims           FAIL (1 problems in 1 cases)
+      V6 planted tour, cover, assignment and ration selection           FAIL (2 problems in 1 cases)
+      V7 signature rules (cases 0-45) and variety rules                 FAIL (1 problems in 1 cases)
+      V8 trap rules (cases 46-49)                                       PASS
+    RESULT: FAIL (0/1 cases pass, 0 workbook problems)
+  => REJECTED for V2,V3,V4,V5,V6,V7 (as expected)
+
+Test summary:
+  valid_case_03.xlsx                               PASS (accepted, as expected)
+  case_03_broken_1_weight_out_of_range.xlsx        REJECTED for V2 (as expected)
+  case_03_broken_2_road_to_missing_location.xlsx   REJECTED for V3 (as expected)
+  case_03_broken_3_wrong_pattern_count.xlsx        REJECTED for V5 (as expected)
+  case_03_broken_4_wrong_cargo_claim.xlsx          REJECTED for V5 (as expected)
+  case_03_broken_5_wrong_tour_length.xlsx          REJECTED for V6 (as expected)
+  case_03_broken_6_assignment_breaks_rule.xlsx     REJECTED for V6 (as expected)
+  case_03_broken_7_rare_crates_removed.xlsx        REJECTED for V7 (as expected)
+  case_03_broken_8_renamed_header.xlsx             REJECTED for V1 (as expected)
+  case_03_broken_multi_6_faults.xlsx               REJECTED for V2,V3,V5,V6,V7 (as expected)
+  valid_case_24.xlsx                               PASS (accepted, as expected)
+  case_24_broken_1_road_in_two_waves.xlsx          REJECTED for V4 (as expected)
+  case_24_broken_2_network_disconnected.xlsx       REJECTED for V4 (as expected)
+  case_24_broken_3_edit_bound_too_small.xlsx       REJECTED for V5 (as expected)
+  case_24_broken_4_tick_decreases.xlsx             REJECTED for V2 (as expected)
+  case_24_broken_5_cover_misses_edges.xlsx         REJECTED for V6 (as expected)
+  case_24_broken_6_food_water_below_55pct.xlsx     REJECTED for V7 (as expected)
+  case_24_broken_7_duplicate_serial.xlsx           REJECTED for V3 (as expected)
+  case_24_broken_8_bad_log_symbol.xlsx             REJECTED for V2 (as expected)
+  case_24_broken_multi_6_faults.xlsx               REJECTED for V2,V3,V4,V5,V6,V7 (as expected)
+
+Part 2 verdict: every valid copy accepted, every broken copy rejected
+
+==============================================================================
+PART 3. Reproducibility
+------------------------------------------------------------------------------
+Generator run again with --seed 65 into a temporary file.
+  fingerprint of cases.xlsx: a5811cf0c224290e8175b28100aa49635336bb0612a23e5fa5bae7e1a4e6bb2e
+  fingerprint of the new run : a5811cf0c224290e8175b28100aa49635336bb0612a23e5fa5bae7e1a4e6bb2e
+Part 3 verdict: IDENTICAL data - the workbook is reproducible
+
+==============================================================================
+OVERALL: ALL CHECKS BEHAVE AS EXPECTED
