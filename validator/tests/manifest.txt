@@ -1,0 +1,21 @@
+# file|rules that must reject it (PASS = must be accepted)|what was changed
+valid_case_03.xlsx|PASS|unchanged copy of case 65-03
+case_03_broken_1_weight_out_of_range.xlsx|V2|crate 1 weighs 25 kg (allowed 1..20)
+case_03_broken_2_road_to_missing_location.xlsx|V3|road 0 ends at a location that does not exist
+case_03_broken_3_wrong_pattern_count.xlsx|V5|pattern 0 count is one more than the real count
+case_03_broken_4_wrong_cargo_claim.xlsx|V5|claimed best cargo value is 5 too high
+case_03_broken_5_wrong_tour_length.xlsx|V6|tour_length is 1 more than the planted tour
+case_03_broken_6_assignment_breaks_rule.xlsx|V6|planted switches make safety rule 1 false
+case_03_broken_7_rare_crates_removed.xlsx|V7|all rare crates turned into food (study 4 needs 10% rare)
+case_03_broken_8_renamed_header.xlsx|V1|header road_no of sheet waves renamed
+case_03_broken_multi_6_faults.xlsx|V2,V3,V5,V6,V7|6 faults together: weight_out_of_range, road_to_missing_location, wrong_pattern_count, wrong_cargo_claim, wrong_tour_length, rare_crates_removed
+valid_case_24.xlsx|PASS|unchanged copy of case 65-24
+case_24_broken_1_road_in_two_waves.xlsx|V4|one road is closed in two different waves
+case_24_broken_2_network_disconnected.xlsx|V4|the only road of a dead-end location removed
+case_24_broken_3_edit_bound_too_small.xlsx|V5|edit_bound is 1 below the true edit distance
+case_24_broken_4_tick_decreases.xlsx|V2|alarm 6 gets a tick later than every other alarm, so ticks go down at alarm 7
+case_24_broken_5_cover_misses_edges.xlsx|V6|one node removed from the planted sensor cover
+case_24_broken_6_food_water_below_55pct.xlsx|V7|food and water crates turned into medicine (study 1)
+case_24_broken_7_duplicate_serial.xlsx|V3|crate 2 gets the same serial as crate 1
+case_24_broken_8_bad_log_symbol.xlsx|V2|a lower-case x put into the radio log
+case_24_broken_multi_6_faults.xlsx|V2,V3,V4,V5,V6,V7|6 faults together: road_in_two_waves, edit_bound_too_small, tick_decreases, cover_misses_edges, food_water_below_55pct, duplicate_serial
