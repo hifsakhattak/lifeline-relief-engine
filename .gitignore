@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+.pytest_cache/
+# master dataset: downloaded separately (342 MB), see data/DATASET.md
+data/master/
