@@ -56,10 +56,31 @@ file at the same time never clash in git). Copy the template into your section.
 <In your own words: the complexity of each algorithm, what happens when V doubles,
 why one should win, and anything about Python that might change the picture.>
 
-**After the run (YYYY-MM-DD HH:MM):**
-- What we got right:
-- What we got wrong, and why:
-- Clashes between theory and measurement (if any), and what we chose:
+**After the run (2026-11-26 02:15):**
+- **Note on this round:** by mistake the Round 1 entry above was committed with the
+  template placeholders still in it (commit 4f7aabc), so no numerical prediction was
+  recorded before the run. We leave it unchanged rather than fill it in afterwards.
+  Below we only compare the results with what the theory in README section 4 says.
+- What matched the theory: both B algorithms and both F algorithms grew close to
+  linearly with V (from the terminal medians, V x32 gave time x58 for Dijkstra, x75 for
+  Bellman-Ford, x56 for Prim, x46 for Kruskal, i.e. rough slopes of 1.1 to 1.25, as
+  expected for V log V work with E = 2.5V). No run came near the 5-minute limit.
+- What goes against the textbook picture, and why:
+  * Bellman-Ford was faster than Dijkstra at every size (0.037 s vs 0.058 s at
+    V = 16000). Its worst case is O(VE), but our version stops after the first pass
+    that changes nothing. On these random networks the cheapest routes use few roads,
+    so only a few passes are needed, and each pass is a simple loop over the road list,
+    while every Dijkstra step pays for Python heap push/pop calls and comparisons.
+  * Kruskal was about 1.4 times faster than Prim (0.082 s vs 0.117 s at V = 16000).
+    Both are about V log V here; Kruskal sorts the roads once and union-find is almost
+    free, while Prim pushes many roads into the heap, including stale entries that are
+    popped and skipped later.
+- Clash between theory and measurement, and what we chose: on these inputs the
+  baselines win on time. We still keep Dijkstra and Prim as primary for the campaign:
+  Bellman-Ford's speed depends on the network needing few passes (a long chain of
+  roads would need up to V passes, i.e. V x E work), while Dijkstra's O((V+E) log V)
+  holds for every network. The fitted slopes and confidence intervals will be added
+  once results.csv is combined (Step 26).
 
 ---
 
