@@ -1,0 +1,175 @@
+=== Campaign on case 65-04 (tier S, case study 5) ===
+Algorithms: route=dijkstra, load=dp, windows=value_dp, alarms=heap, cable=prim
+
+Day 1 - Normal: destination 6, 0 roads closed, 8 locations reachable
+  Route : 0 -> 1 -> 4 -> 6  cost 128
+  Load  : 9 crates, value 605, weight 54/54
+  Windows: 3 of 7 available staffed, value 172
+  Alarms: 13 released (first [1, 6, 3, 4, 5]), max backlog 5, mean wait 2.62 ticks (priority 9-10: 0.0)
+  Cable : 7 roads, total 465, linking 8 locations
+  [OK] route uses open roads, HQ to destination, cost re-added
+  [OK] load weight <= capacity, value re-added
+  [OK] windows compatible and available
+  [OK] alarms: one per tick, most urgent present
+  [OK] cable links every reachable location
+
+Day 2 - Storm: destination 5, 1 roads closed, 5 locations reachable
+  Route : 0 -> 5  cost 57
+  Load  : 9 crates, value 862, weight 49/54
+  Windows: 3 of 7 available staffed, value 188
+  Alarms: 14 released (first [14, 6, 1, 3, 4]), max backlog 6, mean wait 3.36 ticks (priority 9-10: 0.0)
+  Cable : 4 roads, total 276, linking 5 locations
+  [OK] route uses open roads, HQ to destination, cost re-added
+  [OK] load weight <= capacity, value re-added
+  [OK] windows compatible and available
+  [OK] alarms: one per tick, most urgent present
+  [OK] cable links every reachable location
+
+Day 3 - Food shortage: destination 7, 1 roads closed, 7 locations reachable
+  Route : 0 -> 1 -> 4 -> 7  cost 120
+  Load  : 9 crates, value 643, weight 53/54
+  Windows: 3 of 7 available staffed, value 187
+  Alarms: 13 released (first [1, 6, 3, 4, 5]), max backlog 5, mean wait 2.62 ticks (priority 9-10: 0.0)
+  Cable : 6 roads, total 434, linking 7 locations
+  [OK] route uses open roads, HQ to destination, cost re-added
+  [OK] load weight <= capacity, value re-added
+  [OK] windows compatible and available
+  [OK] alarms: one per tick, most urgent present
+  [OK] cable links every reachable location
+
+Day 4 - Dangerous area: destination 6, 1 roads closed, 7 locations reachable
+  Route : 0 -> 1 -> 4 -> 6  cost 132
+  Load  : 9 crates, value 605, weight 54/54
+  Windows: 4 of 7 available staffed, value 239
+  Alarms: 13 released (first [1, 6, 3, 4, 5]), max backlog 5, mean wait 2.62 ticks (priority 9-10: 0.0)
+  Cable : 6 roads, total 407, linking 7 locations
+  [OK] route uses open roads, HQ to destination, cost re-added
+  [OK] load weight <= capacity, value re-added
+  [OK] windows compatible and available
+  [OK] alarms: one per tick, most urgent present
+  [OK] cable links every reachable location
+
+Day 5 - Medical emergency: destination 5, 1 roads closed, 5 locations reachable
+  Route : 0 -> 5  cost 40
+  Load  : 9 crates, value 1055, weight 54/54
+  Windows: 4 of 8 available staffed, value 239
+  Alarms: 14 released (first [14, 6, 1, 3, 4]), max backlog 6, mean wait 3.36 ticks (priority 9-10: 0.0)
+  Cable : 4 roads, total 276, linking 5 locations
+  [OK] route uses open roads, HQ to destination, cost re-added
+  [OK] load weight <= capacity, value re-added
+  [OK] windows compatible and available
+  [OK] alarms: one per tick, most urgent present
+  [OK] cable links every reachable location
+
+Day 6 - Flood: destination 7, 3 roads closed, 4 locations reachable
+  Route : NO ROUTE - destination cut off, trip skipped
+  Load  : none (trip skipped: destination unreachable)
+  Windows: 3 of 7 available staffed, value 172
+  Alarms: 13 released (first [1, 6, 3, 4, 5]), max backlog 5, mean wait 2.62 ticks (priority 9-10: 0.0)
+  Cable : 3 roads, total 245, linking 4 locations
+  [OK] windows compatible and available
+  [OK] alarms: one per tick, most urgent present
+  [OK] cable links every reachable location
+
+Day 7 - Evacuation: destination 6, 3 roads closed, 4 locations reachable
+  Route : NO ROUTE - destination cut off, trip skipped
+  Load  : none (no loading on day 7)
+  Windows: 3 of 7 available staffed, value 188
+  Alarms: 13 released (first [1, 6, 3, 4, 5]), max backlog 5, mean wait 2.62 ticks (priority 9-10: 0.0)
+  Cable : 3 roads, total 245, linking 4 locations
+  [OK] windows compatible and available
+  [OK] alarms: one per tick, most urgent present
+  [OK] cable links every reachable location
+
+=== Campaign on case 65-04 (tier S, case study 5) ===
+Algorithms: route=fewest_roads, load=greedy, windows=value_greedy, alarms=linear, cable=kruskal
+
+Day 1 - Normal: destination 6, 0 roads closed, 8 locations reachable
+  Route : 0 -> 1 -> 4 -> 6  cost 128
+  Load  : 9 crates, value 600, weight 47/54
+  Windows: 2 of 7 available staffed, value 128
+  Alarms: 13 released (first [1, 6, 3, 4, 5]), max backlog 5, mean wait 2.62 ticks (priority 9-10: 0.0)
+  Cable : 7 roads, total 465, linking 8 locations
+  [OK] route uses open roads, HQ to destination, cost re-added
+  [OK] load weight <= capacity, value re-added
+  [OK] windows compatible and available
+  [OK] alarms: one per tick, most urgent present
+  [OK] cable links every reachable location
+
+Day 2 - Storm: destination 5, 1 roads closed, 5 locations reachable
+  Route : 0 -> 5  cost 57
+  Load  : 9 crates, value 862, weight 49/54
+  Windows: 3 of 7 available staffed, value 188
+  Alarms: 14 released (first [14, 6, 1, 3, 4]), max backlog 6, mean wait 3.36 ticks (priority 9-10: 0.0)
+  Cable : 4 roads, total 276, linking 5 locations
+  [OK] route uses open roads, HQ to destination, cost re-added
+  [OK] load weight <= capacity, value re-added
+  [OK] windows compatible and available
+  [OK] alarms: one per tick, most urgent present
+  [OK] cable links every reachable location
+
+Day 3 - Food shortage: destination 7, 1 roads closed, 7 locations reachable
+  Route : 0 -> 1 -> 4 -> 7  cost 120
+  Load  : 9 crates, value 631, weight 48/54
+  Windows: 3 of 7 available staffed, value 187
+  Alarms: 13 released (first [1, 6, 3, 4, 5]), max backlog 5, mean wait 2.62 ticks (priority 9-10: 0.0)
+  Cable : 6 roads, total 434, linking 7 locations
+  [OK] route uses open roads, HQ to destination, cost re-added
+  [OK] load weight <= capacity, value re-added
+  [OK] windows compatible and available
+  [OK] alarms: one per tick, most urgent present
+  [OK] cable links every reachable location
+
+Day 4 - Dangerous area: destination 6, 1 roads closed, 7 locations reachable
+  Route : 0 -> 1 -> 4 -> 6  cost 132
+  Load  : 9 crates, value 600, weight 47/54
+  Windows: 4 of 7 available staffed, value 239
+  Alarms: 13 released (first [1, 6, 3, 4, 5]), max backlog 5, mean wait 2.62 ticks (priority 9-10: 0.0)
+  Cable : 6 roads, total 407, linking 7 locations
+  [OK] route uses open roads, HQ to destination, cost re-added
+  [OK] load weight <= capacity, value re-added
+  [OK] windows compatible and available
+  [OK] alarms: one per tick, most urgent present
+  [OK] cable links every reachable location
+
+Day 5 - Medical emergency: destination 5, 1 roads closed, 5 locations reachable
+  Route : 0 -> 5  cost 40
+  Load  : 9 crates, value 1050, weight 47/54
+  Windows: 4 of 8 available staffed, value 239
+  Alarms: 14 released (first [14, 6, 1, 3, 4]), max backlog 6, mean wait 3.36 ticks (priority 9-10: 0.0)
+  Cable : 4 roads, total 276, linking 5 locations
+  [OK] route uses open roads, HQ to destination, cost re-added
+  [OK] load weight <= capacity, value re-added
+  [OK] windows compatible and available
+  [OK] alarms: one per tick, most urgent present
+  [OK] cable links every reachable location
+
+Day 6 - Flood: destination 7, 3 roads closed, 4 locations reachable
+  Route : NO ROUTE - destination cut off, trip skipped
+  Load  : none (trip skipped: destination unreachable)
+  Windows: 2 of 7 available staffed, value 128
+  Alarms: 13 released (first [1, 6, 3, 4, 5]), max backlog 5, mean wait 2.62 ticks (priority 9-10: 0.0)
+  Cable : 3 roads, total 245, linking 4 locations
+  [OK] windows compatible and available
+  [OK] alarms: one per tick, most urgent present
+  [OK] cable links every reachable location
+
+Day 7 - Evacuation: destination 6, 3 roads closed, 4 locations reachable
+  Route : NO ROUTE - destination cut off, trip skipped
+  Load  : none (no loading on day 7)
+  Windows: 3 of 7 available staffed, value 188
+  Alarms: 13 released (first [1, 6, 3, 4, 5]), max backlog 5, mean wait 2.62 ticks (priority 9-10: 0.0)
+  Cable : 3 roads, total 245, linking 4 locations
+  [OK] windows compatible and available
+  [OK] alarms: one per tick, most urgent present
+  [OK] cable links every reachable location
+
+=== Primary vs baseline on case 65-04 (primary / baseline) ===
+day |     route cost |     load value |   window value |    alarm wait |         cable |          time s
+  1 |      128 / 128 |      605 / 600 |      172 / 128 |   2.62 / 2.62 |     465 / 465 | 0.0001 / 0.0001
+  2 |        57 / 57 |      862 / 862 |      188 / 188 |   3.36 / 3.36 |     276 / 276 | 0.0001 / 0.0001
+  3 |      120 / 120 |      643 / 631 |      187 / 187 |   2.62 / 2.62 |     434 / 434 | 0.0001 / 0.0001
+  4 |      132 / 132 |      605 / 600 |      239 / 239 |   2.62 / 2.62 |     407 / 407 | 0.0001 / 0.0001
+  5 |        40 / 40 |    1055 / 1050 |      239 / 239 |   3.36 / 3.36 |     276 / 276 | 0.0001 / 0.0001
+  6 |          - / - |          - / - |      172 / 128 |   2.62 / 2.62 |     245 / 245 |       0.0 / 0.0
+  7 |          - / - |          - / - |      188 / 188 |   2.62 / 2.62 |     245 / 245 |       0.0 / 0.0

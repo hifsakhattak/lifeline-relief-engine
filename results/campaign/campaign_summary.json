@@ -1,0 +1,1194 @@
+{
+ "dataset": "master_release_v1",
+ "seed": 65,
+ "cases": [
+  {
+   "case_id": "65-04",
+   "tier": "S",
+   "scenario": 5,
+   "trips_made": 5,
+   "violated_checks": 0,
+   "days": [
+    {
+     "day": 1,
+     "route_cost": [
+      128,
+      128
+     ],
+     "load_value": [
+      605,
+      600
+     ],
+     "window_value": [
+      172,
+      128
+     ],
+     "alarm_mean_wait": [
+      2.62,
+      2.62
+     ],
+     "cable_total": [
+      465,
+      465
+     ],
+     "time_s": [
+      0.0001,
+      0.0001
+     ]
+    },
+    {
+     "day": 2,
+     "route_cost": [
+      57,
+      57
+     ],
+     "load_value": [
+      862,
+      862
+     ],
+     "window_value": [
+      188,
+      188
+     ],
+     "alarm_mean_wait": [
+      3.36,
+      3.36
+     ],
+     "cable_total": [
+      276,
+      276
+     ],
+     "time_s": [
+      0.0001,
+      0.0001
+     ]
+    },
+    {
+     "day": 3,
+     "route_cost": [
+      120,
+      120
+     ],
+     "load_value": [
+      643,
+      631
+     ],
+     "window_value": [
+      187,
+      187
+     ],
+     "alarm_mean_wait": [
+      2.62,
+      2.62
+     ],
+     "cable_total": [
+      434,
+      434
+     ],
+     "time_s": [
+      0.0001,
+      0.0001
+     ]
+    },
+    {
+     "day": 4,
+     "route_cost": [
+      132,
+      132
+     ],
+     "load_value": [
+      605,
+      600
+     ],
+     "window_value": [
+      239,
+      239
+     ],
+     "alarm_mean_wait": [
+      2.62,
+      2.62
+     ],
+     "cable_total": [
+      407,
+      407
+     ],
+     "time_s": [
+      0.0001,
+      0.0001
+     ]
+    },
+    {
+     "day": 5,
+     "route_cost": [
+      40,
+      40
+     ],
+     "load_value": [
+      1055,
+      1050
+     ],
+     "window_value": [
+      239,
+      239
+     ],
+     "alarm_mean_wait": [
+      3.36,
+      3.36
+     ],
+     "cable_total": [
+      276,
+      276
+     ],
+     "time_s": [
+      0.0001,
+      0.0001
+     ]
+    },
+    {
+     "day": 6,
+     "route_cost": [
+      null,
+      null
+     ],
+     "load_value": [
+      null,
+      null
+     ],
+     "window_value": [
+      172,
+      128
+     ],
+     "alarm_mean_wait": [
+      2.62,
+      2.62
+     ],
+     "cable_total": [
+      245,
+      245
+     ],
+     "time_s": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "day": 7,
+     "route_cost": [
+      null,
+      null
+     ],
+     "load_value": [
+      null,
+      null
+     ],
+     "window_value": [
+      188,
+      188
+     ],
+     "alarm_mean_wait": [
+      2.62,
+      2.62
+     ],
+     "cable_total": [
+      245,
+      245
+     ],
+     "time_s": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "1-02",
+   "tier": "S",
+   "scenario": 3,
+   "trips_made": 7,
+   "violated_checks": 0,
+   "days": [
+    {
+     "day": 1,
+     "route_cost": [
+      69,
+      71
+     ],
+     "load_value": [
+      270,
+      250
+     ],
+     "window_value": [
+      450,
+      429
+     ],
+     "alarm_mean_wait": [
+      4.97,
+      4.97
+     ],
+     "cable_total": [
+      254,
+      254
+     ],
+     "time_s": [
+      0.0001,
+      0.0001
+     ]
+    },
+    {
+     "day": 2,
+     "route_cost": [
+      79,
+      79
+     ],
+     "load_value": [
+      331,
+      331
+     ],
+     "window_value": [
+      453,
+      441
+     ],
+     "alarm_mean_wait": [
+      5.79,
+      5.79
+     ],
+     "cable_total": [
+      296,
+      296
+     ],
+     "time_s": [
+      0.0001,
+      0.0001
+     ]
+    },
+    {
+     "day": 3,
+     "route_cost": [
+      50,
+      50
+     ],
+     "load_value": [
+      405,
+      396
+     ],
+     "window_value": [
+      413,
+      413
+     ],
+     "alarm_mean_wait": [
+      4.97,
+      4.97
+     ],
+     "cable_total": [
+      312,
+      312
+     ],
+     "time_s": [
+      0.0001,
+      0.0001
+     ]
+    },
+    {
+     "day": 4,
+     "route_cost": [
+      103,
+      147
+     ],
+     "load_value": [
+      270,
+      250
+     ],
+     "window_value": [
+      481,
+      481
+     ],
+     "alarm_mean_wait": [
+      4.97,
+      4.97
+     ],
+     "cable_total": [
+      323,
+      323
+     ],
+     "time_s": [
+      0.0001,
+      0.0001
+     ]
+    },
+    {
+     "day": 5,
+     "route_cost": [
+      53,
+      53
+     ],
+     "load_value": [
+      270,
+      250
+     ],
+     "window_value": [
+      534,
+      522
+     ],
+     "alarm_mean_wait": [
+      5.79,
+      5.79
+     ],
+     "cable_total": [
+      309,
+      309
+     ],
+     "time_s": [
+      0.0001,
+      0.0001
+     ]
+    },
+    {
+     "day": 6,
+     "route_cost": [
+      74,
+      74
+     ],
+     "load_value": [
+      270,
+      250
+     ],
+     "window_value": [
+      450,
+      429
+     ],
+     "alarm_mean_wait": [
+      4.97,
+      4.97
+     ],
+     "cable_total": [
+      396,
+      396
+     ],
+     "time_s": [
+      0.0001,
+      0.0001
+     ]
+    },
+    {
+     "day": 7,
+     "route_cost": [
+      137,
+      137
+     ],
+     "load_value": [
+      null,
+      null
+     ],
+     "window_value": [
+      453,
+      441
+     ],
+     "alarm_mean_wait": [
+      4.97,
+      4.97
+     ],
+     "cable_total": [
+      396,
+      396
+     ],
+     "time_s": [
+      0.0001,
+      0.0001
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "1-22",
+   "tier": "M",
+   "scenario": 5,
+   "trips_made": 3,
+   "violated_checks": 0,
+   "days": [
+    {
+     "day": 1,
+     "route_cost": [
+      172,
+      172
+     ],
+     "load_value": [
+      6396,
+      6393
+     ],
+     "window_value": [
+      1024,
+      630
+     ],
+     "alarm_mean_wait": [
+      33.08,
+      33.08
+     ],
+     "cable_total": [
+      1597,
+      1597
+     ],
+     "time_s": [
+      0.0065,
+      0.001
+     ]
+    },
+    {
+     "day": 2,
+     "route_cost": [
+      null,
+      null
+     ],
+     "load_value": [
+      null,
+      null
+     ],
+     "window_value": [
+      1071,
+      536
+     ],
+     "alarm_mean_wait": [
+      32.99,
+      32.99
+     ],
+     "cable_total": [
+      26,
+      26
+     ],
+     "time_s": [
+      0.0007,
+      0.0007
+     ]
+    },
+    {
+     "day": 3,
+     "route_cost": [
+      null,
+      null
+     ],
+     "load_value": [
+      null,
+      null
+     ],
+     "window_value": [
+      1076,
+      670
+     ],
+     "alarm_mean_wait": [
+      33.08,
+      33.08
+     ],
+     "cable_total": [
+      433,
+      433
+     ],
+     "time_s": [
+      0.0007,
+      0.0007
+     ]
+    },
+    {
+     "day": 4,
+     "route_cost": [
+      194,
+      194
+     ],
+     "load_value": [
+      6396,
+      6393
+     ],
+     "window_value": [
+      865,
+      560
+     ],
+     "alarm_mean_wait": [
+      33.08,
+      33.08
+     ],
+     "cable_total": [
+      615,
+      615
+     ],
+     "time_s": [
+      0.0044,
+      0.001
+     ]
+    },
+    {
+     "day": 5,
+     "route_cost": [
+      278,
+      278
+     ],
+     "load_value": [
+      9035,
+      9035
+     ],
+     "window_value": [
+      1088,
+      560
+     ],
+     "alarm_mean_wait": [
+      32.99,
+      32.99
+     ],
+     "cable_total": [
+      1659,
+      1659
+     ],
+     "time_s": [
+      0.0046,
+      0.001
+     ]
+    },
+    {
+     "day": 6,
+     "route_cost": [
+      null,
+      null
+     ],
+     "load_value": [
+      null,
+      null
+     ],
+     "window_value": [
+      1024,
+      630
+     ],
+     "alarm_mean_wait": [
+      33.08,
+      33.08
+     ],
+     "cable_total": [
+      54,
+      54
+     ],
+     "time_s": [
+      0.0007,
+      0.0007
+     ]
+    },
+    {
+     "day": 7,
+     "route_cost": [
+      null,
+      null
+     ],
+     "load_value": [
+      null,
+      null
+     ],
+     "window_value": [
+      1071,
+      536
+     ],
+     "alarm_mean_wait": [
+      33.08,
+      33.08
+     ],
+     "cable_total": [
+      54,
+      54
+     ],
+     "time_s": [
+      0.0007,
+      0.0007
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "1-42",
+   "tier": "L",
+   "scenario": 1,
+   "trips_made": 3,
+   "violated_checks": 0,
+   "days": [
+    {
+     "day": 1,
+     "route_cost": [
+      169,
+      263
+     ],
+     "load_value": [
+      48642,
+      48637
+     ],
+     "window_value": [
+      3266,
+      1404
+     ],
+     "alarm_mean_wait": [
+      808.02,
+      808.02
+     ],
+     "cable_total": [
+      47967,
+      47967
+     ],
+     "time_s": [
+      0.2833,
+      0.1099
+     ]
+    },
+    {
+     "day": 2,
+     "route_cost": [
+      374,
+      460
+     ],
+     "load_value": [
+      54353,
+      54347
+     ],
+     "window_value": [
+      3471,
+      1640
+     ],
+     "alarm_mean_wait": [
+      808.82,
+      808.82
+     ],
+     "cable_total": [
+      48155,
+      48155
+     ],
+     "time_s": [
+      0.2794,
+      0.1091
+     ]
+    },
+    {
+     "day": 3,
+     "route_cost": [
+      null,
+      null
+     ],
+     "load_value": [
+      null,
+      null
+     ],
+     "window_value": [
+      3520,
+      1347
+     ],
+     "alarm_mean_wait": [
+      808.02,
+      808.02
+     ],
+     "cable_total": [
+      48304,
+      48304
+     ],
+     "time_s": [
+      0.0178,
+      0.1081
+     ]
+    },
+    {
+     "day": 4,
+     "route_cost": [
+      null,
+      null
+     ],
+     "load_value": [
+      null,
+      null
+     ],
+     "window_value": [
+      3373,
+      1940
+     ],
+     "alarm_mean_wait": [
+      808.02,
+      808.02
+     ],
+     "cable_total": [
+      48766,
+      48766
+     ],
+     "time_s": [
+      0.0185,
+      0.1075
+     ]
+    },
+    {
+     "day": 5,
+     "route_cost": [
+      256,
+      311
+     ],
+     "load_value": [
+      59891,
+      59891
+     ],
+     "window_value": [
+      3248,
+      1319
+     ],
+     "alarm_mean_wait": [
+      808.82,
+      808.82
+     ],
+     "cable_total": [
+      48467,
+      48467
+     ],
+     "time_s": [
+      0.2829,
+      0.1094
+     ]
+    },
+    {
+     "day": 6,
+     "route_cost": [
+      null,
+      null
+     ],
+     "load_value": [
+      null,
+      null
+     ],
+     "window_value": [
+      3266,
+      1404
+     ],
+     "alarm_mean_wait": [
+      808.02,
+      808.02
+     ],
+     "cable_total": [
+      767,
+      767
+     ],
+     "time_s": [
+      0.0138,
+      0.1019
+     ]
+    },
+    {
+     "day": 7,
+     "route_cost": [
+      null,
+      null
+     ],
+     "load_value": [
+      null,
+      null
+     ],
+     "window_value": [
+      3471,
+      1640
+     ],
+     "alarm_mean_wait": [
+      808.02,
+      808.02
+     ],
+     "cable_total": [
+      767,
+      767
+     ],
+     "time_s": [
+      0.0136,
+      0.1027
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "65-47",
+   "tier": "X",
+   "scenario": 6,
+   "trips_made": 4,
+   "violated_checks": 0,
+   "days": [
+    {
+     "day": 1,
+     "route_cost": [
+      874,
+      990
+     ],
+     "load_value": [
+      200,
+      110
+     ],
+     "window_value": [
+      2601,
+      1608
+     ],
+     "alarm_mean_wait": [
+      406.57,
+      406.57
+     ],
+     "cable_total": [
+      19735,
+      19735
+     ],
+     "time_s": [
+      0.0093,
+      0.0299
+     ]
+    },
+    {
+     "day": 2,
+     "route_cost": [
+      null,
+      null
+     ],
+     "load_value": [
+      null,
+      null
+     ],
+     "window_value": [
+      2463,
+      1171
+     ],
+     "alarm_mean_wait": [
+      406.38,
+      406.38
+     ],
+     "cable_total": [
+      10137,
+      10137
+     ],
+     "time_s": [
+      0.0078,
+      0.0287
+     ]
+    },
+    {
+     "day": 3,
+     "route_cost": [
+      1719,
+      1904
+     ],
+     "load_value": [
+      282,
+      192
+     ],
+     "window_value": [
+      2711,
+      1188
+     ],
+     "alarm_mean_wait": [
+      406.57,
+      406.57
+     ],
+     "cable_total": [
+      13462,
+      13462
+     ],
+     "time_s": [
+      0.0085,
+      0.029
+     ]
+    },
+    {
+     "day": 4,
+     "route_cost": [
+      977,
+      1113
+     ],
+     "load_value": [
+      200,
+      110
+     ],
+     "window_value": [
+      2431,
+      1166
+     ],
+     "alarm_mean_wait": [
+      406.57,
+      406.57
+     ],
+     "cable_total": [
+      17147,
+      17147
+     ],
+     "time_s": [
+      0.009,
+      0.0295
+     ]
+    },
+    {
+     "day": 5,
+     "route_cost": [
+      2155,
+      2382
+     ],
+     "load_value": [
+      546,
+      330
+     ],
+     "window_value": [
+      2639,
+      1145
+     ],
+     "alarm_mean_wait": [
+      406.38,
+      406.38
+     ],
+     "cable_total": [
+      20305,
+      20305
+     ],
+     "time_s": [
+      0.0092,
+      0.0298
+     ]
+    },
+    {
+     "day": 6,
+     "route_cost": [
+      null,
+      null
+     ],
+     "load_value": [
+      null,
+      null
+     ],
+     "window_value": [
+      2601,
+      1608
+     ],
+     "alarm_mean_wait": [
+      406.57,
+      406.57
+     ],
+     "cable_total": [
+      334,
+      334
+     ],
+     "time_s": [
+      0.0068,
+      0.0274
+     ]
+    },
+    {
+     "day": 7,
+     "route_cost": [
+      null,
+      null
+     ],
+     "load_value": [
+      null,
+      null
+     ],
+     "window_value": [
+      2463,
+      1171
+     ],
+     "alarm_mean_wait": [
+      406.57,
+      406.57
+     ],
+     "cable_total": [
+      334,
+      334
+     ],
+     "time_s": [
+      0.0068,
+      0.0273
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "65-48",
+   "tier": "X",
+   "scenario": 1,
+   "trips_made": 3,
+   "violated_checks": 0,
+   "days": [
+    {
+     "day": 1,
+     "route_cost": [
+      6,
+      128
+     ],
+     "load_value": [
+      19117,
+      19117
+     ],
+     "window_value": [
+      2223,
+      1067
+     ],
+     "alarm_mean_wait": [
+      264.24,
+      264.24
+     ],
+     "cable_total": [
+      72629,
+      72629
+     ],
+     "time_s": [
+      0.0669,
+      0.0287
+     ]
+    },
+    {
+     "day": 2,
+     "route_cost": [
+      null,
+      null
+     ],
+     "load_value": [
+      null,
+      null
+     ],
+     "window_value": [
+      2320,
+      1581
+     ],
+     "alarm_mean_wait": [
+      265.11,
+      265.11
+     ],
+     "cable_total": [
+      682,
+      682
+     ],
+     "time_s": [
+      0.0086,
+      0.0222
+     ]
+    },
+    {
+     "day": 3,
+     "route_cost": [
+      null,
+      null
+     ],
+     "load_value": [
+      null,
+      null
+     ],
+     "window_value": [
+      2247,
+      1182
+     ],
+     "alarm_mean_wait": [
+      264.24,
+      264.24
+     ],
+     "cable_total": [
+      1047,
+      1047
+     ],
+     "time_s": [
+      0.0085,
+      0.0249
+     ]
+    },
+    {
+     "day": 4,
+     "route_cost": [
+      8,
+      136
+     ],
+     "load_value": [
+      19117,
+      19117
+     ],
+     "window_value": [
+      2134,
+      1038
+     ],
+     "alarm_mean_wait": [
+      264.24,
+      264.24
+     ],
+     "cable_total": [
+      110,
+      110
+     ],
+     "time_s": [
+      0.0616,
+      0.0232
+     ]
+    },
+    {
+     "day": 5,
+     "route_cost": [
+      null,
+      null
+     ],
+     "load_value": [
+      null,
+      null
+     ],
+     "window_value": [
+      2161,
+      1171
+     ],
+     "alarm_mean_wait": [
+      265.11,
+      265.11
+     ],
+     "cable_total": [
+      628,
+      628
+     ],
+     "time_s": [
+      0.0085,
+      0.0222
+     ]
+    },
+    {
+     "day": 6,
+     "route_cost": [
+      null,
+      null
+     ],
+     "load_value": [
+      null,
+      null
+     ],
+     "window_value": [
+      2223,
+      1067
+     ],
+     "alarm_mean_wait": [
+      264.24,
+      264.24
+     ],
+     "cable_total": [
+      110,
+      110
+     ],
+     "time_s": [
+      0.0083,
+      0.0219
+     ]
+    },
+    {
+     "day": 7,
+     "route_cost": [
+      6,
+      128
+     ],
+     "load_value": [
+      null,
+      null
+     ],
+     "window_value": [
+      2320,
+      1581
+     ],
+     "alarm_mean_wait": [
+      264.24,
+      264.24
+     ],
+     "cable_total": [
+      110,
+      110
+     ],
+     "time_s": [
+      0.0083,
+      0.0221
+     ]
+    }
+   ]
+  }
+ ]
+}
