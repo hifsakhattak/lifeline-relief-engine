@@ -41,10 +41,25 @@ file at the same time never clash in git). Copy the template into your section.
 (no rounds yet)
 
 ---
-
 ## Hifsa Khattak - modules B and F (experiments B_routes, F_cable)
 
-(no rounds yet)
+
+### Round 1 - B_routes, F_cable - Hifsa Khattak
+**Written:** 2026-11-26 02:00, before running.
+
+| Experiment | Expected winner | Numerical prediction (with tolerance) |
+|---|---|---|
+| B_routes | <Dijkstra or Bellman-Ford> | <e.g. Dijkstra slope X +/- Y; Bellman-Ford slope X +/- Y; winner about N times faster at V=16000 (between A and B); DNF: yes/no> |
+| F_cable | <Prim or Kruskal> | <slopes of both, how far apart at V=16000, DNF yes/no> |
+
+**Reasoning:**
+<In your own words: the complexity of each algorithm, what happens when V doubles,
+why one should win, and anything about Python that might change the picture.>
+
+**After the run (YYYY-MM-DD HH:MM):**
+- What we got right:
+- What we got wrong, and why:
+- Clashes between theory and measurement (if any), and what we chose:
 
 ---
 
