@@ -18,6 +18,14 @@ def _ops(*names):
     return f
 
 
+def _either(first, *rest):
+    """The primary algorithm's own counter if it has one, otherwise the sum of the
+    baseline's counters (so each algorithm reports one count, as in README section 5)."""
+    def f(ops):
+        return ops[first] if first in ops else sum(ops.get(n, 0) for n in rest)
+    return f
+
+
 def _knap(data, n):
     items, cap = I.crates(data, n)
     return (inventory.day_values([(c[0], c[1], c[2], c[3]) for c in items]), cap), cap, \
@@ -69,13 +77,13 @@ EXPERIMENTS = {
     "A_knapsack": dict(
         module="A", sizes=[50, 100, 200, 400, 800, 1600], build=_knap,
         algorithms={"knapsack_dp": inventory.knapsack_dp, "greedy_ratio": inventory.greedy_ratio},
-        op=_ops("table_cells", "items_examined", "sort_comparisons"),
+        op=_either("table_cells", "items_examined", "sort_comparisons"),
         op_name="table cells computed (DP); items examined + sort key comparisons (greedy)",
         quality=lambda r: f"value={r['value']}"),
     "B_routes": dict(
         module="B", sizes=[500, 1000, 2000, 4000, 8000, 16000], build=_net,
         algorithms={"dijkstra_heap": routes.dijkstra, "bellman_ford": routes.bellman_ford},
-        op=_ops("edges_examined", "relaxations_attempted"),
+        op=_either("edges_examined", "relaxations_attempted"),
         op_name="edges examined (Dijkstra) / relaxations attempted = edges examined per pass (Bellman-Ford)",
         quality=None, result_ops=lambda r: r[2]),
     "C_count": dict(
