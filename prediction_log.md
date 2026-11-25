@@ -84,7 +84,7 @@ why one should win, and anything about Python that might change the picture.>
 
 
 ### Round 2 - B_routes, F_cable (operation counts and memory) - Hifsa Khattak
-**Written:** 2026-11-26 02:35, before the rerun. I have seen the run times of the first
+**Written:** 2026-11-26 02:32, before the rerun. I have seen the run times of the first
 run in the terminal, but not its CSV files (operation counts, memory, passes), and I
 predict only those here, not times. The estimates below were worked out with the help
 of an AI assistant (Claude) from the complexity analysis and those run times.
@@ -123,7 +123,7 @@ Bellman-Ford only keeps dist/parent, so Dijkstra uses more. Prim's heap holds ma
 road tuples at once, while Kruskal only keeps lists of references for the merge sort
 plus the small union-find arrays, so Prim uses more.
 
-**After the rerun (2026-11-26 02:45):** (rerun commit 623d11d)
+**After the rerun (2026-11-26 02:34):** (rerun commit 623d11d)
 - What we got right:
   * Dijkstra examined exactly 80,000 entries at V = 16000, and exactly 2E at every
     size (2,500 / 5,000 / ... / 80,000): ops slope exactly 1.0, as predicted.
