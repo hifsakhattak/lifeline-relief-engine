@@ -123,9 +123,32 @@ Bellman-Ford only keeps dist/parent, so Dijkstra uses more. Prim's heap holds ma
 road tuples at once, while Kruskal only keeps lists of references for the merge sort
 plus the small union-find arrays, so Prim uses more.
 
-**After the rerun (YYYY-MM-DD HH:MM):**
+**After the rerun (2026-11-26 02:45):** (rerun commit 623d11d)
 - What we got right:
+  * Dijkstra examined exactly 80,000 entries at V = 16000, and exactly 2E at every
+    size (2,500 / 5,000 / ... / 80,000): ops slope exactly 1.0, as predicted.
+  * Bellman-Ford needed 9 passes at V = 16000 (predicted 7, range 4 to 15); passes
+    grew only slowly, 5 -> 6 -> 7 -> 7 -> 8 -> 9, so its ops grew 12,500 -> 720,000
+    over a 32x size increase, a slope of about 1.17 (predicted 1.15 +/- 0.15).
+  * Kruskal examined 39,962 of 40,000 roads (99.9 %, predicted 98 %, range 90-100 %):
+    the tree is only complete when the last location joins, and that one needs an
+    expensive road.
+  * Kruskal did fewer operations than Prim, and Dijkstra and Prim used more peak memory
+    than their baselines (Dijkstra 1.59 MB vs 0.51 MB; Prim 10.1 MB vs 7.3 MB).
 - What we got wrong, and why:
+  * Bellman-Ford ops were exactly passes x 80,000, not "a little less". Our networks
+    link every location to a smaller-numbered one, and Bellman-Ford visits locations
+    in number order, so the very first pass already reaches every location.
+  * The gap between Prim and Kruskal was 1.85x (1,267,987 vs 684,856), larger than our
+    1.4x: Prim pushed exactly one heap entry per road (40,000) and each push and pop
+    cost about 30 heap comparisons in total, not 25, because the lazy heap keeps
+    stale entries and stays large. Kruskal's sort (573,367 comparisons) and find steps
+    (about 1.8 per road) were close to our estimate.
+  * Kruskal's memory was not small: it builds the full adjacency lists for the BFS
+    that finds the reachable locations, so it used 7.3 MB, only 1.4x less than Prim.
+  * Bellman-Ford needed more passes than we guessed from the run time: one pass is
+    faster than our 5 ms estimate (about 4 ms), so 0.038 s holds 9 passes.
+
 ---
 
 ## Khadija Bhatti - modules D and E (experiments D_queue, E_search, E_search_nearmiss, E_edit, E_code)
