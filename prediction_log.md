@@ -82,6 +82,50 @@ why one should win, and anything about Python that might change the picture.>
   holds for every network. The fitted slopes and confidence intervals will be added
   once results.csv is combined (Step 26).
 
+
+### Round 2 - B_routes, F_cable (operation counts and memory) - Hifsa Khattak
+**Written:** 2026-11-26 02:35, before the rerun. I have seen the run times of the first
+run in the terminal, but not its CSV files (operation counts, memory, passes), and I
+predict only those here, not times. The estimates below were worked out with the help
+of an AI assistant (Claude) from the complexity analysis and those run times.
+
+| Experiment | What | Numerical prediction (with tolerance) |
+|---|---|---|
+| B_routes | Dijkstra ops (edges examined) at V = 16000 | exactly 80,000; ops slope exactly 1.0 |
+| B_routes | Bellman-Ford passes at V = 16000 | 7 (between 4 and 15) |
+| B_routes | Bellman-Ford ops at V = 16000 | about passes x 80,000; ops slope 1.15 +/- 0.15 |
+| F_cable | Kruskal: share of roads examined before the tree is complete | 98 % (between 90 % and 100 %) |
+| F_cable | Fewer ops at V = 16000 | Kruskal, by a factor of 1.4 (between 1.1 and 2.0) |
+| B and F | More peak memory | B: Dijkstra ; F: Prim |
+
+**Reasoning:**
+At V = 16000 there are E = 40,000 roads, and each road appears twice in the adjacency
+lists (once from each end), so there are 80,000 entries. The network is connected (it
+is built on a spanning tree), so Dijkstra visits every location exactly once and looks
+at each of its entries once: exactly 2E = 80,000 edges examined, and since E = 2.5V at
+every size, the count doubles exactly when V doubles (slope 1.0).
+Bellman-Ford looks at the entries of every reached location in every pass, so its count
+is about passes x 80,000. One pass is a plain Python loop over 80,000 entries, roughly
+5 ms on this laptop, and the whole run took 0.037 s at V = 16000, which points to about
+7 passes. That fits the theory: with about 5 roads per location, the longest cheapest
+route has only a handful of roads, and passes grow roughly like log V, so the ops slope
+is only a little above 1.
+Prim examines all 80,000 entries, pushes about one heap entry per road (about 40,000),
+and every pop costs about 2 x log2(heap size), around 25 comparisons: roughly 1.1
+million in total. Kruskal's merge sort costs about E x log2 E, roughly 560,000
+comparisons, plus about 2 find steps per road examined. Kruskal can only stop when the
+last location joins the tree; some locations have just one road, and one of those roads
+is almost surely among the most expensive, so nearly all roads (about 98 %) are
+examined. Even so, Kruskal should total about 800,000, so Prim does about 1.4 times
+more.
+Memory: Dijkstra keeps a heap of waiting locations plus dist/parent/done lists, while
+Bellman-Ford only keeps dist/parent, so Dijkstra uses more. Prim's heap holds many
+road tuples at once, while Kruskal only keeps lists of references for the merge sort
+plus the small union-find arrays, so Prim uses more.
+
+**After the rerun (YYYY-MM-DD HH:MM):**
+- What we got right:
+- What we got wrong, and why:
 ---
 
 ## Khadija Bhatti - modules D and E (experiments D_queue, E_search, E_search_nearmiss, E_edit, E_code)
