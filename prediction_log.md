@@ -39,7 +39,7 @@ file at the same time never clash in git). Copy the template into your section.
 ## Adina Ahmad - modules A and C (experiments A_knapsack, C_count, C_value)
 
 ### Round 1 - A_knapsack, C_count, C_value - Adina Ahmad
-**Written:** 2026-11-26 10:49, before running. The estimates below were worked out with
+**Written:** 2026-11-26 22:53, before running. The estimates below were worked out with
 the help of an AI assistant (Claude) from the complexity analysis and the input sizes
 (crates, capacity, windows); no experiment had been run.
 
@@ -71,10 +71,46 @@ and its slope should be close to 1, not 2. It still does several times more step
 the about log2(n) = 13 steps of binary search. The highest-value greedy is not optimal
 because one valuable long window can block several smaller ones.
 
-**After the run (YYYY-MM-DD HH:MM):**
+**After the run (2026-11-26 23:00):** (run commit d376ed8)
 - What we got right:
+  * A: the DP filled exactly 10,832,650 table cells at n = 1600 (predicted about 10.8
+    million from n x (W + 1) - total weight); ops slope 2.05 (predicted 2.0 +/- 0.15),
+    because W grows with n. Memory 11.3 MB (predicted about 11 MB). Greedy slope about
+    1.18 (predicted 1.1 +/- 0.2). The greedy value was within 0.015 % of the optimum
+    (61,248 vs 61,257 at n = 1600; equal at n = 50 and 100). No DNF.
+  * C_count: both greedies had slopes of about 1.12 and 1.17 and almost equal times
+    (0.0121 s vs 0.0128 s at n = 8000), since both are one merge sort plus one scan.
+  * C_value: binary-search DP and value greedy grew with slopes of about 1.19 and 1.20.
 - What we got wrong, and why:
-- Clashes between theory and measurement (if any), and what we chose:
+  * The DP was faster than we expected: about 64 ns per cell, 0.69 s at n = 1600, not
+    1 to 2 s, so the greedy was "only" 200 times faster (predicted 300 to 3,000). Its
+    time slope (about 2.17) is a little above 2: the cost per cell rose from about 42 ns
+    at n = 50 to 64 ns at n = 1600, as the arrays stop fitting in the processor's fast
+    cache. The n = 1600 time also has a large spread (IQR 0.26 s) because the laptop
+    was not completely idle.
+  * Earliest-start was much worse than we guessed: only 32 % to 51 % of the optimal
+    count (185 vs 465 at n = 8000), not 50 % to 90 %. Windows last about 4 hours, so the
+    earliest-starting window is often a long one that blocks several short ones.
+  * The linear-scan DP did not stay close to slope 1: its slope was about 1.57, and
+    about 2.4 between n = 2000 and 8000; at n = 8000 it took 2,497,121 search steps,
+    27 times the binary search's 92,552 (we said 2 to 6 times). Steps per window were
+    about 30 to 40 up to n = 2000, then 82 at n = 4000 and 312 at n = 8000. Our
+    assumption that the walk stays within one day was right, but the larger pools take
+    in later cases that have far more windows per day, so the backward walk inside one
+    day gets much longer. Its real cost depends on how many windows overlap, which is
+    why the worst case is O(n^2).
+  * The highest-value greedy got only 60 % to 73 % of the DP value (20,112 vs 29,536 at
+    n = 8000), less than our 75 % to 95 %: with many long, overlapping windows, taking
+    the most valuable first blocks many others.
+- Clashes between theory and measurement, and what we chose:
+  * A: theory says the ratio greedy is not optimal, and on these pooled crates it was
+    almost optimal and 200 times faster. We still keep the DP as primary: it is always
+    exact, 0.69 s is acceptable for a day's load, and our trap case 65-47 shows the
+    greedy can lose badly (load 110 instead of 200; tests/test_dataset.py).
+  * C: the binary-search DP was exact and also the fastest of the three value methods
+    at n = 8000 (0.021 s vs 0.025 s greedy, 0.164 s linear scan), and earliest-finish
+    found 2.5 times more windows than earliest-start in the same time, so both primary
+    choices are confirmed.
 
 ---
 ## Hifsa Khattak - modules B and F (experiments B_routes, F_cable)
