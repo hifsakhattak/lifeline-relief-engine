@@ -128,11 +128,30 @@ Where each experiment ran: `results/hardware.md`.
 
 ## 8. Recommendation for the lead designer (Section 7.5)
 
-> **To be written after the experiments, from our own measurements.** For each module:
-> the algorithm we would ship, the evidence (experiment and numbers from `results/`),
-> the assumption it depends on, one condition under which the recommendation would be
-> wrong and the measurement that would show it. Then a ranked list of the three failure
-> modes of the whole engine that worry us most.
+Evidence: `results/raw/*.csv` (one file per experiment, with the machine in the matching
+`.environment.json`), the prediction log, and the tests. Times are medians of 5 runs.
+
+| Module | We would ship | Evidence (our measurements) | Assumption it depends on | When it would be wrong, and the measurement that would show it |
+|---|---|---|---|---|
+| **A** Inventory | Knapsack DP | Always exact; 0.69 s and 11.3 MB at n = 1600 crates (W = 6,780). The ratio greedy was 200x faster and within 0.015 % here, but on our trap case 65-47 it loads 110 instead of 200 (`tests/test_dataset.py`) | n x W stays moderate: work and memory grow with n x W (measured slope 2.05) | If weights were recorded in finer units (e.g. grams), W and the table grow 1000x: time and memory of `knapsack_dp` against W would show it; then use the greedy for very large days |
+| **B** Routes | Dijkstra (own heap) | Correct on every test (equal to Bellman-Ford and Floyd); 0.053 s at V = 16000. Bellman-Ford was faster here (0.038 s) only because it stopped after 9 passes | Costs are never negative (minutes + penalty >= 0, enforced by validation) | Bellman-Ford's advantage disappears on long chains of roads (up to V passes, V x E work): the `passes` count in `B_routes.csv` on such maps would show it. Dijkstra would be wrong only if negative costs were allowed |
+| **C** Scheduling | Earliest-finish greedy (count) and binary-search DP (value) | Earliest finish found 465 windows at n = 8000, earliest start only 185, in the same time. The DP gave the optimum (29,536) and was the fastest value method (0.021 s vs 0.025 s greedy, 0.164 s linear scan); the value greedy got only 60-73 % | Windows are known for the whole day in advance | If windows arrived during the day (online), neither applies as is; the linear-scan steps in `C_value.csv` (27x binary search at n = 8000) show how overlap density drives the cost |
+| **F** Cable | Kruskal (merge sort + union-find) | Same total cable as Prim at every size; 1.4x faster (0.082 s vs 0.116 s at V = 16000), 1.85x fewer operations, less memory (7.3 MB vs 10.1 MB). The campaign still runs Prim, chosen before these measurements | Most locations are reachable, so building the reachable set first costs little | On days when blocked roads cut the network into small pieces, Prim only touches the HQ's piece while Kruskal still scans all roads: compare both on campaign days with many closures |
+| **D** Queue, **E** Radio | (added after the D and E experiments) | | | |
+
+**The three failure modes of the whole engine that worry us most (ranked):**
+1. **Knapsack cost on heavy days.** Module A is the only part whose work grows with the
+   capacity value itself (n x W), not just the number of items. A large capacity or a
+   finer weight unit would make the daily load slow and memory-hungry long before any
+   other module struggles.
+2. **Blocked roads that cut off destinations.** When the day's closures disconnect the HQ
+   from a destination (case 65-04, days 6 and 7), the engine correctly reports "no route"
+   and skips the trip, but relief does not arrive. The engine detects this; it cannot fix
+   it.
+3. **Our test inputs may not look like real operations.** The B and F results come from
+   synthetic random networks (E = 2.5V) and pooled master cases; the measured advantage
+   of Bellman-Ford and Kruskal depends on that structure. Real maps with long corridors or
+   much denser days could change which algorithm is faster, though not which is correct.
 
 ## 9. Known limitations
 
