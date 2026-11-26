@@ -38,7 +38,43 @@ file at the same time never clash in git). Copy the template into your section.
 
 ## Adina Ahmad - modules A and C (experiments A_knapsack, C_count, C_value)
 
-(no rounds yet)
+### Round 1 - A_knapsack, C_count, C_value - Adina Ahmad
+**Written:** 2026-11-26 10:49, before running. The estimates below were worked out with
+the help of an AI assistant (Claude) from the complexity analysis and the input sizes
+(crates, capacity, windows); no experiment had been run.
+
+| Experiment | Expected winner (time) | Numerical prediction (with tolerance) |
+|---|---|---|
+| A_knapsack | greedy_ratio | DP table cells at n = 1600: about 10.8 million (exact formula below), ops and time slope 2.0 +/- 0.15; greedy time slope 1.1 +/- 0.2; greedy 300 to 3,000 times faster at n = 1600; greedy value within 3 % of the DP optimum; DP memory about 11 MB at n = 1600; no DNF |
+| C_count | about equal | both slopes 1.1 +/- 0.2, times within a factor of 1.3; earliest-finish count is the optimum, earliest-start gives 50 % to 90 % of it |
+| C_value | dp_binary_search | all three slopes 1.1 +/- 0.25 (not 2 for the linear scan, see reasoning); linear scan does 2 to 6 times more search steps than binary search at n = 8000; highest-value greedy gets 75 % to 95 % of the DP value; no DNF |
+
+**Reasoning:**
+A: the pool of n crates has capacity W = 40 % of the total weight. The crates weigh about
+10.6 kg on average, so W grows in step with n (W = 186 at n = 50, 6,780 at n = 1600).
+The DP fills W - w + 1 cells for each crate, i.e. about n x (W + 1) - (total weight)
+= 1600 x 6781 - about 17,000 = about 10.8 million cells at n = 1600. Since W grows
+like n, the work grows like n^2: doubling n quadruples it (slope 2). In Python each cell
+costs roughly 70 to 150 ns, so about 1 to 2 s per run at n = 1600, far from 5 minutes.
+The DP keeps one byte per (crate, capacity) to rebuild the load, about 1600 x 6781 bytes
+= 11 MB. The greedy only sorts the crates by value per kg, O(n log n), so it is
+hundreds to thousands of times faster. With many small crates the greedy usually fills
+the truck almost completely, so it loses only a little value.
+C_count: both greedies sort the windows (merge sort, O(n log n)) and then scan them
+once, so their times are almost the same. Earliest finish is provably optimal;
+earliest start can pick a long window that blocks several short ones, so it gets fewer.
+C_value: the binary-search DP is O(n log n). The linear-scan DP is O(n^2) in the worst
+case, but it only walks back over the windows that end after the current one starts.
+Pooled cases are shifted by 1440 minutes each, and a window lasts about 4 hours, so the
+walk never leaves the current day: the steps per window stay roughly constant (tens),
+and its slope should be close to 1, not 2. It still does several times more steps than
+the about log2(n) = 13 steps of binary search. The highest-value greedy is not optimal
+because one valuable long window can block several smaller ones.
+
+**After the run (YYYY-MM-DD HH:MM):**
+- What we got right:
+- What we got wrong, and why:
+- Clashes between theory and measurement (if any), and what we chose:
 
 ---
 ## Hifsa Khattak - modules B and F (experiments B_routes, F_cable)
