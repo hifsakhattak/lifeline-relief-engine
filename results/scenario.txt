@@ -1,0 +1,24 @@
+Difficult scenario: case 65-48 (shortest looks cheapest) and 65-47 (best-looking crate)
+A simple choice (fewest roads, value per kg) performs badly; the primary algorithms do not.
+
+=== Primary vs baseline on case 65-48 (primary / baseline) ===
+day |     route cost |     load value |   window value |    alarm wait |         cable |          time s
+  1 |        6 / 128 |  19117 / 19117 |    2223 / 1067 | 264.24 / 264.24 | 72629 / 72629 | 0.0889 / 0.0491
+  2 |          - / - |          - / - |    2320 / 1581 | 265.11 / 265.11 |     682 / 682 | 0.0139 / 0.0373
+  3 |          - / - |          - / - |    2247 / 1182 | 264.24 / 264.24 |   1047 / 1047 | 0.0135 / 0.0418
+  4 |        8 / 136 |  19117 / 19117 |    2134 / 1038 | 264.24 / 264.24 |     110 / 110 | 0.0852 / 0.0433
+  5 |          - / - |          - / - |    2161 / 1171 | 265.11 / 265.11 |     628 / 628 | 0.0144 / 0.0345
+  6 |          - / - |          - / - |    2223 / 1067 | 264.24 / 264.24 |     110 / 110 |  0.014 / 0.0342
+  7 |        6 / 128 |          - / - |    2320 / 1581 | 264.24 / 264.24 |     110 / 110 | 0.0145 / 0.0343
+
+=== Primary vs baseline on case 65-47 (primary / baseline) ===
+day |     route cost |     load value |   window value |    alarm wait |         cable |          time s
+  1 |      874 / 990 |      200 / 110 |    2601 / 1608 | 406.57 / 406.57 | 19735 / 19735 | 0.0135 / 0.0441
+  2 |          - / - |          - / - |    2463 / 1171 | 406.38 / 406.38 | 10137 / 10137 | 0.0122 / 0.0425
+  3 |    1719 / 1904 |      282 / 192 |    2711 / 1188 | 406.57 / 406.57 | 13462 / 13462 | 0.0127 / 0.0439
+  4 |     977 / 1113 |      200 / 110 |    2431 / 1166 | 406.57 / 406.57 | 17147 / 17147 | 0.0147 / 0.0446
+  5 |    2155 / 2382 |      546 / 330 |    2639 / 1145 | 406.38 / 406.38 | 20305 / 20305 | 0.0137 / 0.0499
+  6 |          - / - |          - / - |    2601 / 1608 | 406.57 / 406.57 |     334 / 334 | 0.0106 / 0.0665
+  7 |          - / - |          - / - |    2463 / 1171 | 406.57 / 406.57 |     334 / 334 |  0.0117 / 0.073
+
+Case 65-04 (landslide corridor): destination cut off on days [6, 7]; the trip is skipped and no truck is loaded instead of returning a fake route.
