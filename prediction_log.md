@@ -225,4 +225,45 @@ plus the small union-find arrays, so Prim uses more.
 
 ## Khadija Bhatti - modules D and E (experiments D_queue, E_search, E_search_nearmiss, E_edit, E_code)
 
-(no rounds yet)
+### Round 1 - D_queue, E_search, E_search_nearmiss, E_edit, E_code - Khadija Bhatti
+**Written:** 2026-11-27 10:55, before running. The estimates below were worked out with
+the help of an AI assistant (Claude) from the complexity analysis and the input data
+(arrival rate of the alarms, symbol frequencies of the log, the near-miss pattern,
+report lengths); no D or E experiment had been run.
+
+| Experiment | Expected winner (time) | Numerical prediction (with tolerance) |
+|---|---|---|
+| D_queue | binary_heap | max backlog about 11,200 at n = 32000 (between 10,000 and 12,000), same for both; heap comparisons about 1.0 million (0.6 to 1.5 million), slope 1.1 +/- 0.15; linear-scan comparisons about 180 million (120 to 250 million), slope 2.0 +/- 0.2; heap 50 to 300 times faster at n = 32000; linear scan 10 to 40 s per run, no DNF |
+| E_search | about equal | both about 1.05 x n character comparisons (within 3 % of each other), slopes 1.0 +/- 0.1, times within a factor of 1.5 |
+| E_search_nearmiss | kmp | KMP about 2 x n comparisons, naive about 19 to 20 x n (9 to 11 times more), naive 4 to 12 times slower, slopes 1.0 +/- 0.1 |
+| E_edit | dp_two_rows | both fill exactly (n + 1)^2 cells (4,198,401 at n = 2048), ops slope 2.0, time slope 2.0 +/- 0.2; two rows 1.2 to 3 times faster; memory: traceback 30 to 120 MB at n = 2048, two rows under 0.5 MB |
+| E_code | about equal | both about n + a few hundred operations, slopes 1.0 +/- 0.1, times within a factor of 1.2; Huffman 4.75 to 4.9 bits per symbol (about 1.54 million bits at n = 320,000); Shannon-Fano 0 % to 5 % more bits than Huffman |
+
+**Reasoning:**
+D: the pooled alarms arrive at about 1.54 per tick (32,000 alarms over ticks 0 to
+20,755), but only one is released per tick, so the waiting list grows by about 0.54 per
+tick and peaks when the arrivals stop: about 32,000 - 20,756 = 11,200 alarms. The linear
+scan compares every waiting alarm at every release, so its comparisons are the sum of the
+backlog over all releases: about 0.27 x 20,755^2 while it grows plus 11,200^2 / 2 while
+it drains, about 180 million, which grows like n^2. The heap pays about 2 x log2(11,200),
+around 25 to 30 comparisons, per alarm: about 1 million, growing like n log n.
+E_search: the log uses 38 symbols, and two random symbols are equal with probability
+about 0.053 (sum of p^2), so both methods almost always stop after one comparison per
+position: about 1.05 x n each. KMP has no advantage on ordinary text.
+E_search_nearmiss: the text of case 65-49 is 97 % 'V' and the pattern is 19 'V's then a
+'K'. Naive compares 19 'V's and then fails at almost every position (about 20
+comparisons per position); KMP never goes back in the text, and after the mismatch on 'K'
+its table falls back by one, so it makes about 2 comparisons per symbol.
+E_edit: both versions fill the whole (|a| + 1) x (|b| + 1) table with |a| = |b| = n, so
+the cell counts are equal and grow like n^2. The traceback version keeps every row (about
+4.2 million entries at n = 2048) to rebuild the edit script; the two-row version keeps
+only two rows, so it needs far less memory and is somewhat faster.
+E_code: both methods first count all n symbols, which dominates; building the code for
+only 38 symbols costs a few hundred operations. The measured entropy of the log is about
+4.75 bits per symbol, and Huffman is optimal (within 1 bit of the entropy, usually much
+closer), while Shannon-Fano splits by halves and is usually a few percent worse.
+
+**After the run (YYYY-MM-DD HH:MM):**
+- What we got right:
+- What we got wrong, and why:
+- Clashes between theory and measurement (if any), and what we chose:
