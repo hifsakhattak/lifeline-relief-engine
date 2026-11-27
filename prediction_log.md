@@ -263,7 +263,42 @@ only 38 symbols costs a few hundred operations. The measured entropy of the log 
 4.75 bits per symbol, and Huffman is optimal (within 1 bit of the entropy, usually much
 closer), while Shannon-Fano splits by halves and is usually a few percent worse.
 
-**After the run (YYYY-MM-DD HH:MM):**
+**After the run (2026-11-27 11:19):** (run commit 5818c6f)
 - What we got right:
+  * D: the waiting list peaked at 11,246 alarms (predicted about 11,200), the same for
+    both methods. The linear scan made 172,480,802 comparisons at n = 32000 (predicted
+    about 180 million) with a slope of about 2.06, and took 32.6 s per run (predicted 10
+    to 40 s). The heap made 914,667 comparisons (predicted about 1 million) with a slope
+    of about 1.18, and was 52 times faster (0.62 s), at the low end of our 50 to 300.
+  * E_search_nearmiss: KMP made 125,444 comparisons at n = 64000 (1.96 per symbol) and
+    the naive method 1,237,687 (19.3 per symbol), 9.9 times more, and was 8.6 times
+    slower; both grew linearly (slopes about 0.99 and 0.98). Both found the same 33
+    matches.
+  * E_edit: both versions filled exactly 4,198,401 cells at n = 2048 with a slope of
+    2.0, gave the same distance (276), and the two-row version needed only 0.16 MB.
+  * E_code: Huffman used 4.80 bits per symbol (1,535,449 bits at n = 320,000, predicted
+    about 1.54 million) and Shannon-Fano only 0.11 % more; both did n plus a few hundred
+    operations and grew linearly.
 - What we got wrong, and why:
-- Clashes between theory and measurement (if any), and what we chose:
+  * E_search: both methods made about 1.021 comparisons per symbol, not 1.05. The extra
+    comparisons depend on how often the pattern's first symbol appears, not on the
+    average over all symbols, and the pattern taken from the middle starts with a
+    less common symbol.
+  * E_edit: the two-row version was not faster (2.077 s vs 2.084 s at n = 2048). Both
+    compute every cell with the same inner loop and both create a new row for every
+    symbol of a; rebuilding the edit script only adds O(n) work.
+  * E_edit memory: the traceback version used 150.7 MB, above our 30 to 120 MB. Each
+    cell holds a Python integer, and distances above 256 are separate objects (about 28
+    bytes each plus an 8-byte reference), about 36 bytes x 4.2 million cells.
+  * E_code: Shannon-Fano was even closer to Huffman than we expected (0.11 %, not a few
+    percent), and slightly faster at n = 320,000 (0.054 s vs 0.064 s).
+- Clashes between theory and measurement, and what we chose:
+  * D: the heap is the clear choice; the linear scan's cost grows with the backlog, and
+    on busy days (more alarms than one per tick) that grows without limit.
+  * E search: on ordinary logs KMP and naive are equal, but on the near-miss case naive
+    is 8.6 times slower; we keep KMP because its worst case is guaranteed linear.
+  * E edit: the two-row version is no faster but uses 900 times less memory; we keep the
+    full table because the campaign needs the edit script, and would switch to two rows
+    (distance only) for very long reports.
+  * E code: Shannon-Fano is almost as good here, but Huffman is always optimal, so we
+    keep it.
