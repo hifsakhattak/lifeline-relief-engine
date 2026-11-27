@@ -1,0 +1,13 @@
+module,experiment,algorithm,instance,size,size2,time_s,time_iqr_s,ops,mem_bytes,status,note
+E,E_edit,dp_traceback,"pooled master reports, |a|=64, |b|=64",64,64,0.0019428000086918473,2.7100031729787588e-05,4225,35504,OK,"distance=9; ops: {""table_cells"": 4225}"
+E,E_edit,dp_traceback,"pooled master reports, |a|=128, |b|=128",128,128,0.0029061000095680356,0.0016921000205911696,16641,138840,OK,"distance=25; ops: {""table_cells"": 16641}"
+E,E_edit,dp_traceback,"pooled master reports, |a|=256, |b|=256",256,256,0.030459200032055378,0.0028515999438241124,66049,543512,OK,"distance=42; ops: {""table_cells"": 66049}"
+E,E_edit,dp_traceback,"pooled master reports, |a|=512, |b|=512",512,512,0.11904610000783578,0.01830090000294149,263169,4631224,OK,"distance=79; ops: {""table_cells"": 263169}"
+E,E_edit,dp_traceback,"pooled master reports, |a|=1024, |b|=1024",1024,1024,0.4823278000112623,0.007250299968291074,1050625,30413080,OK,"distance=120; ops: {""table_cells"": 1050625}"
+E,E_edit,dp_traceback,"pooled master reports, |a|=2048, |b|=2048",2048,2048,2.0843913999851793,0.29291989997727796,4198401,150715040,OK,"distance=276; ops: {""table_cells"": 4198401}"
+E,E_edit,dp_two_rows,"pooled master reports, |a|=64, |b|=64",64,64,0.0018779999809339643,5.499983672052622e-06,4225,1624,OK,"distance=9; ops: {""table_cells"": 4225}"
+E,E_edit,dp_two_rows,"pooled master reports, |a|=128, |b|=128",128,128,0.007382700045127422,2.1899992134422064e-05,16641,3160,OK,"distance=25; ops: {""table_cells"": 16641}"
+E,E_edit,dp_two_rows,"pooled master reports, |a|=256, |b|=256",256,256,0.02330849994905293,0.0040062000043690205,66049,6232,OK,"distance=42; ops: {""table_cells"": 66049}"
+E,E_edit,dp_two_rows,"pooled master reports, |a|=512, |b|=512",512,512,0.10698949999641627,0.022386700031347573,263169,27496,OK,"distance=79; ops: {""table_cells"": 263169}"
+E,E_edit,dp_two_rows,"pooled master reports, |a|=1024, |b|=1024",1024,1024,0.4727967000217177,0.007693599967751652,1050625,72360,OK,"distance=120; ops: {""table_cells"": 1050625}"
+E,E_edit,dp_two_rows,"pooled master reports, |a|=2048, |b|=2048",2048,2048,2.0772710000164807,0.18345470004715025,4198401,164104,OK,"distance=276; ops: {""table_cells"": 4198401}"
