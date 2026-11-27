@@ -1,0 +1,22 @@
+# Plot captions
+
+- `A_knapsack_time.png`: A_knapsack, median time (s) of each algorithm against input size, log-log axes; error bars are the interquartile range; the legend gives the fitted slope.
+- `A_knapsack_ops.png`: A_knapsack, operations (count) of each algorithm against input size, log-log axes; error bars are the interquartile range; the legend gives the fitted slope.
+- `B_routes_time.png`: B_routes, median time (s) of each algorithm against input size, log-log axes; error bars are the interquartile range; the legend gives the fitted slope.
+- `B_routes_ops.png`: B_routes, operations (count) of each algorithm against input size, log-log axes; error bars are the interquartile range; the legend gives the fitted slope.
+- `C_count_time.png`: C_count, median time (s) of each algorithm against input size, log-log axes; error bars are the interquartile range; the legend gives the fitted slope.
+- `C_count_ops.png`: C_count, operations (count) of each algorithm against input size, log-log axes; error bars are the interquartile range; the legend gives the fitted slope.
+- `C_value_time.png`: C_value, median time (s) of each algorithm against input size, log-log axes; error bars are the interquartile range; the legend gives the fitted slope.
+- `C_value_ops.png`: C_value, operations (count) of each algorithm against input size, log-log axes; error bars are the interquartile range; the legend gives the fitted slope.
+- `D_queue_time.png`: D_queue, median time (s) of each algorithm against input size, log-log axes; error bars are the interquartile range; the legend gives the fitted slope.
+- `D_queue_ops.png`: D_queue, operations (count) of each algorithm against input size, log-log axes; error bars are the interquartile range; the legend gives the fitted slope.
+- `E_search_time.png`: E_search, median time (s) of each algorithm against input size, log-log axes; error bars are the interquartile range; the legend gives the fitted slope.
+- `E_search_ops.png`: E_search, operations (count) of each algorithm against input size, log-log axes; error bars are the interquartile range; the legend gives the fitted slope.
+- `E_search_nearmiss_time.png`: E_search_nearmiss, median time (s) of each algorithm against input size, log-log axes; error bars are the interquartile range; the legend gives the fitted slope.
+- `E_search_nearmiss_ops.png`: E_search_nearmiss, operations (count) of each algorithm against input size, log-log axes; error bars are the interquartile range; the legend gives the fitted slope.
+- `E_edit_time.png`: E_edit, median time (s) of each algorithm against input size, log-log axes; error bars are the interquartile range; the legend gives the fitted slope.
+- `E_edit_ops.png`: E_edit, operations (count) of each algorithm against input size, log-log axes; error bars are the interquartile range; the legend gives the fitted slope.
+- `E_code_time.png`: E_code, median time (s) of each algorithm against input size, log-log axes; error bars are the interquartile range; the legend gives the fitted slope.
+- `E_code_ops.png`: E_code, operations (count) of each algorithm against input size, log-log axes; error bars are the interquartile range; the legend gives the fitted slope.
+- `F_cable_time.png`: F_cable, median time (s) of each algorithm against input size, log-log axes; error bars are the interquartile range; the legend gives the fitted slope.
+- `F_cable_ops.png`: F_cable, operations (count) of each algorithm against input size, log-log axes; error bars are the interquartile range; the legend gives the fitted slope.
