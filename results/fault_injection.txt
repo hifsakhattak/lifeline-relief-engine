@@ -1,10 +1,10 @@
 Fault-injection tests (Section 7.2)
 ======================================================================
 
-Without faults: 274 passed in 1.89s  -> PASS (as expected)
+Without faults: 281 passed in 2.46s  -> PASS (as expected)
 
 Fault knapsack_wrong_boundary: A: knapsack loop stops one cell early (exact fit lost)
-  suite result: 13 failed, 261 passed in 1.48s
+  suite result: 13 failed, 268 passed in 2.07s
   -> CAUGHT: the suite fails; failing tests:
      tests/test_dataset.py::test_claims_cargo
      tests/test_dataset.py::test_invariants_on_sample_cases
@@ -17,7 +17,7 @@ Fault knapsack_wrong_boundary: A: knapsack loop stops one cell early (exact fit 
      ... and 5 more
 
 Fault alarm_wrong_tie_rule: D: equal-urgency alarms released by alarm_id descending
-  suite result: 36 failed, 238 passed in 1.65s
+  suite result: 38 failed, 243 passed in 2.25s
   -> CAUGHT: the suite fails; failing tests:
      tests/test_alarms.py::test_urgency_order_with_ties
      tests/test_alarms.py::test_queue_jumps_over_idle_ticks
@@ -27,17 +27,17 @@ Fault alarm_wrong_tie_rule: D: equal-urgency alarms released by alarm_id descend
      tests/test_alarms.py::test_heap_matches_linear_scan[3]
      tests/test_alarms.py::test_heap_matches_linear_scan[4]
      tests/test_alarms.py::test_heap_matches_linear_scan[5]
-     ... and 28 more
+     ... and 30 more
 
 Fault windows_missing_validation: C: window with finish <= start not rejected
-  suite result: 3 failed, 271 passed in 1.91s
+  suite result: 3 failed, 278 passed in 2.47s
   -> CAUGHT: the suite fails; failing tests:
      tests/test_malformed.py::test_bad_windows[windows0]
      tests/test_malformed.py::test_bad_windows[windows1]
      tests/test_malformed.py::test_bad_windows[windows2]
 
 Fault kmp_misses_overlaps: E: KMP restarts at 0 after a match (overlaps lost)
-  suite result: 6 failed, 268 passed in 1.90s
+  suite result: 6 failed, 275 passed in 2.47s
   -> CAUGHT: the suite fails; failing tests:
      tests/test_dataset.py::test_trap_49_near_miss_counts
      tests/test_radio.py::test_search_overlaps[AAAA-AA]
@@ -47,7 +47,7 @@ Fault kmp_misses_overlaps: E: KMP restarts at 0 after a match (overlaps lost)
      tests/test_radio.py::test_search_random[29]
 
 Fault route_penalty_of_source: B: step u->v charged the penalty of u, not v
-  suite result: 26 failed, 248 passed in 1.45s
+  suite result: 28 failed, 253 passed in 2.05s
   -> CAUGHT: the suite fails; failing tests:
      tests/test_campaign.py::test_seven_days_all_checks_hold
      tests/test_dataset.py::test_invariants_on_sample_cases
@@ -57,6 +57,6 @@ Fault route_penalty_of_source: B: step u->v charged the penalty of u, not v
      tests/test_routes.py::test_dijkstra_matches_bellman_ford_and_floyd[3]
      tests/test_routes.py::test_dijkstra_matches_bellman_ford_and_floyd[4]
      tests/test_routes.py::test_dijkstra_matches_bellman_ford_and_floyd[5]
-     ... and 18 more
+     ... and 20 more
 
 OVERALL: every fault is caught and the clean suite passes

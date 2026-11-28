@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIFELINE Relief Command</title>
+<style>
+:root{
+  --bg:#eef2f6; --panel:#ffffff; --ink:#17212b; --muted:#5b6b7b; --line:#d6dee6;
+  --navy:#0f2d4a; --pri:#1f6fb5; --pri-soft:#dcebf8; --base:#d9822b; --base-soft:#fbead8;
+  --ok:#1e8a52; --ok-soft:#dff3e8; --bad:#c0392b; --bad-soft:#fbe3e0; --warn:#9a6b00;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(120deg,#0b2238,#123c62);color:#fff;padding:14px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mark{width:34px;height:34px;border-radius:9px;background:#e74c3c;display:grid;place-items:center;font-weight:800;font-size:20px;box-shadow:0 0 0 3px rgba(255,255,255,.15)}
+header h1{margin:0;font-size:19px;letter-spacing:.06em}
+header .sub{opacity:.75;font-size:12.5px}
+header .meta{margin-left:auto;font-size:12px;opacity:.8;font-family:var(--mono)}
+main{max-width:1260px;margin:0 auto;padding:18px 20px 40px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.casebar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.casebar label{font-weight:600}
+input[type=text],select{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;min-width:0}
+#caseInput{width:120px;font-family:var(--mono)}
+button{font:inherit;cursor:pointer;border:1px solid var(--pri);background:var(--pri);color:#fff;border-radius:8px;padding:7px 14px;font-weight:600}
+button.ghost{background:#fff;color:var(--pri)}
+button:disabled{opacity:.5;cursor:wait}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#f6f8fa;color:var(--ink);font-weight:500;padding:4px 10px;border-radius:999px;font-size:12.5px}
+.chip b{font-family:var(--mono)}
+.chip:hover{border-color:var(--pri)}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin-top:14px}
+.kpi{background:#f6f8fa;border-radius:10px;padding:8px 12px}
+.kpi .k{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.kpi .v{font-size:18px;font-weight:700}
+.kpi .v small{font-size:12px;font-weight:500;color:var(--muted)}
+nav.tabs{display:flex;gap:4px;margin:0 0 -1px 0;flex-wrap:wrap}
+nav.tabs button{background:transparent;color:var(--muted);border:1px solid transparent;border-bottom:none;border-radius:10px 10px 0 0;padding:9px 16px}
+nav.tabs button.on{background:var(--panel);color:var(--ink);border-color:var(--line)}
+.tab{display:none}.tab.on{display:block}
+h2{font-size:16px;margin:0 0 10px}
+h3{font-size:14px;margin:16px 0 8px}
+.muted{color:var(--muted)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600;background:#f6f8fa}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto}
+.days{display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:10px;overflow-x:auto;padding-bottom:4px}
+.day{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fbfcfd;min-width:150px;position:relative}
+.day.cut{background:#fff7f5;border-color:#f1c7bf}
+.day .d{font-weight:700}
+.day .ev{font-size:12px;color:var(--muted)}
+.day dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:2px 8px;font-size:12.5px}
+.day dt{color:var(--muted)}
+.day dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;margin:3px 3px 0 0}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px}
+.badge.ok{background:var(--ok-soft);color:var(--ok)}
+.badge.bad{background:var(--bad-soft);color:var(--bad)}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fbfcfd}
+.card.pri{border-left:4px solid var(--pri)}
+.card.base{border-left:4px solid var(--base)}
+.card .t{font-weight:700;margin-bottom:6px}
+.big{font-size:22px;font-weight:800}
+.mono{font-family:var(--mono);font-size:12.5px}
+.ops{font-family:var(--mono);font-size:11.5px;color:var(--muted);word-break:break-word}
+.modbtns{display:flex;gap:6px;flex-wrap:wrap}
+.modbtns button{background:#fff;color:var(--ink);border-color:var(--line)}
+.modbtns button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.modbtns button b{font-family:var(--mono);margin-right:4px}
+#map{width:100%;height:400px;border:1px solid var(--line);border-radius:10px;background:#fcfdfe}
+.align{font-family:var(--mono);font-size:12.5px;line-height:1.6;white-space:pre;overflow-x:auto;background:#f6f8fa;border-radius:8px;padding:8px 10px}
+.align .r{background:#fde2b8}.align .i{background:#cfe9d8}.align .x{background:#f8cfca}
+.chart{max-width:560px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.gallery figure{margin:0;border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff}
+.gallery img{width:100%;display:block}
+.gallery figcaption{font-size:12px;color:var(--muted);margin-top:4px;font-family:var(--mono)}
+.err{display:none;background:var(--bad-soft);color:var(--bad);border:1px solid #f1b9b1;padding:10px 14px;border-radius:10px;margin-bottom:14px;font-weight:600}
+.err.on{display:block}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+#busy{position:fixed;inset:0;background:rgba(15,45,74,.18);display:none;place-items:center;z-index:9}
+#busy.on{display:grid}
+#busy .box{background:#fff;border-radius:12px;padding:16px 22px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.15);font-weight:600}
+.spin{width:22px;height:22px;border:3px solid var(--pri-soft);border-top-color:var(--pri);border-radius:50%;animation:s .8s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+svg text{font-family:system-ui,sans-serif}
+.tip{position:fixed;pointer-events:none;background:#17212b;color:#fff;font-size:12px;padding:5px 8px;border-radius:6px;display:none;z-index:10}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+  <div class="mark" aria-hidden="true">+</div>
+  <div><h1>LIFELINE</h1><div class="sub">Relief-command engine · DAA project · Group 65</div></div>
+  <div class="meta" id="meta">loading…</div>
+</header>
+<main>
+  <div class="err" id="err" role="alert"></div>
+
+  <section class="panel">
+    <div class="casebar">
+      <label for="caseInput">Case</label>
+      <input type="text" id="caseInput" list="caseList" value="65-48" autocomplete="off" aria-label="case id">
+      <datalist id="caseList"></datalist>
+      <button id="loadBtn">Load case</button>
+      <div class="chips" id="presets"></div>
+    </div>
+    <div class="summary" id="summary"></div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button class="on" data-tab="campaign">Seven-day campaign</button>
+    <button data-tab="modules">Modules A–F</button>
+    <button data-tab="experiments">Experiments</button>
+    <button data-tab="about">About</button>
+  </nav>
+
+  <!-- campaign -->
+  <section class="panel tab on" id="tab-campaign">
+    <div class="row" style="justify-content:space-between">
+      <h2 style="margin:0">Seven-day campaign <span class="muted" id="campTitle"></span></h2>
+      <div class="row"><div class="legend"><span><i class="sw" style="background:var(--pri)"></i>primary algorithms</span><span><i class="sw" style="background:var(--base)"></i>baseline algorithms</span></div>
+      <button id="campBtn">Run campaign</button></div>
+    </div>
+    <div id="campOut"><div class="empty">Load a case and press <b>Run campaign</b>: the coordinator plays all seven days with the primary algorithms and again with the baselines, and checks every day's plan.</div></div>
+  </section>
+
+  <!-- modules -->
+  <section class="panel tab" id="tab-modules">
+    <div class="row" style="justify-content:space-between">
+      <div class="modbtns" id="modBtns">
+        <button data-m="A" class="on"><b>A</b>Inventory</button>
+        <button data-m="B"><b>B</b>Routes</button>
+        <button data-m="C"><b>C</b>Scheduling</button>
+        <button data-m="D"><b>D</b>Alarms</button>
+        <button data-m="E"><b>E</b>Radio logs</button>
+        <button data-m="F"><b>F</b>Cable network</button>
+      </div>
+      <div class="row">
+        <span id="targetBox"><label for="target">Destination</label> <select id="target"></select></span>
+        <span id="waveBox"><label for="wave">Closures</label>
+          <select id="wave"><option value="none">no roads closed</option><option value="0">wave 0</option><option value="1">wave 1</option><option value="2">wave 2</option><option value="3">wave 3</option><option value="all">all waves</option></select></span>
+        <button id="modRun">Run module</button>
+      </div>
+    </div>
+    <div id="modOut" style="margin-top:14px"><div class="empty">Pick a module and press <b>Run module</b>. Each module runs its primary algorithm and its baseline on the loaded case.</div></div>
+  </section>
+
+  <!-- experiments -->
+  <section class="panel tab" id="tab-experiments">
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">Experiments: fitted growth rates</h2>
+      <div class="row"><label for="plotFilter">Plots</label><select id="plotFilter"><option value="time">time</option><option value="ops">operation counts</option><option value="">all</option></select></div></div>
+    <p class="muted">Slopes come from <span class="mono">results/fits.csv</span>: the least-squares slope of log(median time) against log(size), with its 95% interval. A slope near 1 means linear growth, near 2 quadratic.</p>
+    <div id="expOut"><div class="empty">loading…</div></div>
+  </section>
+
+  <!-- about -->
+  <section class="panel tab" id="tab-about">
+    <h2>About this interface</h2>
+    <p>This page is the bonus interface of Section 11. It calls the same Python package that the command line uses (<span class="mono">src/lifeline</span>); nothing is computed in the browser except the drawing, and nothing leaves this computer. The server runs on <span class="mono">127.0.0.1</span> only.</p>
+    <table>
+      <tr><th>Module</th><th>Primary</th><th>Baseline</th></tr>
+      <tr><td>A Relief inventory</td><td>0/1 knapsack, dynamic programming</td><td>greedy by value per kg</td></tr>
+      <tr><td>B Route planning</td><td>Dijkstra with own binary heap</td><td>Bellman-Ford; fewest-roads route by BFS</td></tr>
+      <tr><td>C Rescue scheduling</td><td>earliest finish; weighted DP + binary search</td><td>earliest start; highest value first</td></tr>
+      <tr><td>D Emergency queue</td><td>binary heap</td><td>linear scan</td></tr>
+      <tr><td>E Radio logs</td><td>KMP; edit-distance DP; Huffman</td><td>naive search; Shannon-Fano</td></tr>
+      <tr><td>F Network planning</td><td>Prim with own heap</td><td>Kruskal with union-find</td></tr>
+    </table>
+    <p class="muted">Start: <span class="mono">python -m lifeline.ui</span> (add <span class="mono">--port 8766</span> if 8765 is busy, <span class="mono">--data DIR</span> for another dataset folder). Stop with Ctrl+C.</p>
+  </section>
+  <footer>LIFELINE · Hifsa Khattak (24I-2511), Khadija Bhatti (24I-2606), Adina Ahmad (24I-2594) · DS-A</footer>
+</main>
+<div id="busy"><div class="box"><div class="spin"></div><span id="busyMsg">Working…</span></div></div>
+<div class="tip" id="tip"></div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = v => v === null || v === undefined ? "–" : (typeof v === "number" ? (Number.isInteger(v) ? v.toLocaleString() : v.toLocaleString(undefined,{maximumFractionDigits:2})) : esc(v));
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let CASE = null, MOD = "A", busyN = 0;
+
+function busy(on, msg){ busyN += on ? 1 : -1; $("#busyMsg").textContent = msg || "Working…";
+  $("#busy").classList.toggle("on", busyN > 0); document.querySelectorAll("button").forEach(b => b.disabled = busyN > 0); }
+function showErr(m){ const e = $("#err"); e.textContent = m; e.classList.add("on"); }
+function clearErr(){ $("#err").classList.remove("on"); }
+async function get(url, msg){
+  busy(true, msg); clearErr();
+  try{
+    const r = await fetch(url); let j;
+    try{ j = await r.json(); }catch(_){ throw new Error("The server sent an unreadable answer."); }
+    if(!r.ok) throw new Error(j.error || ("Request failed (" + r.status + ")"));
+    return j;
+  }catch(e){
+    showErr(e.message === "Failed to fetch" ? "Cannot reach the LIFELINE server. Is python -m lifeline.ui still running?" : e.message);
+    throw e;
+  }finally{ busy(false); }
+}
+const tip = $("#tip");
+function hoverTip(el, text){ el.addEventListener("mousemove", ev => { tip.style.display="block"; tip.textContent=text; tip.style.left=(ev.clientX+12)+"px"; tip.style.top=(ev.clientY+12)+"px"; });
+  el.addEventListener("mouseleave", () => tip.style.display="none"); }
+
+/* ---------- tabs */
+document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav.tabs button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.id === "tab-" + b.dataset.tab));
+  if(b.dataset.tab === "experiments") loadExperiments();
+});
+
+/* ---------- case */
+async function loadCase(id){
+  id = (id ?? $("#caseInput").value).trim(); $("#caseInput").value = id;
+  let c; try{ c = await get("/api/case?id=" + encodeURIComponent(id), "Loading case " + id + "…"); }catch(_){ return; }
+  CASE = c;
+  const t = Object.entries(c.location_types).map(([k,v]) => k + " " + v).join(" · ");
+  $("#summary").innerHTML = [
+    ["Case", c.case_id + " <small>tier " + c.tier + "</small>"], ["Scenario", esc(c.scenario_name)],
+    ["Locations", fmt(c.V) + "<br><small>" + t + "</small>"], ["Roads", fmt(c.E)], ["Targets", c.targets.join(", ")],
+    ["Crates", fmt(c.crates) + " <small>cap " + fmt(c.capacity) + " kg</small>"], ["Windows", fmt(c.windows)],
+    ["Alarms", fmt(c.alarms)], ["Radio log", fmt(c.log_length) + " <small>chars</small>"]
+  ].map(([k,v]) => `<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+  $("#target").innerHTML = c.targets.map((v,i) => `<option value="${i}">target ${i} → location ${v}</option>`).join("");
+  $("#campTitle").textContent = "· " + c.case_id + " · " + c.scenario_name;
+  $("#campOut").innerHTML = `<div class="empty">Case ${esc(c.case_id)} loaded. Press <b>Run campaign</b>.</div>`;
+  $("#modOut").innerHTML = `<div class="empty">Case ${esc(c.case_id)} loaded. Press <b>Run module</b>.</div>`;
+}
+$("#loadBtn").onclick = () => loadCase();
+$("#caseInput").addEventListener("keydown", e => { if(e.key === "Enter") loadCase(); });
+
+/* ---------- small svg bar chart: groups of (primary, baseline) */
+function bars(title, labels, pri, base, opts={}){
+  const W = 360, H = 170, L = 46, B = 26, T = 22, gw = (W - L - 8) / labels.length;
+  const vals = pri.concat(base).filter(v => v !== null && v !== undefined);
+  const max = Math.max(1, ...vals);
+  const y = v => T + (H - T - B) * (1 - v / max);
+  let s = `<div class="chart"><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(title)}"><text x="0" y="13" font-size="12" font-weight="700" fill="${css("--ink")}">${esc(title)}</text>`;
+  for(let k=0;k<=2;k++){ const v = max*k/2, yy = y(v); s += `<line x1="${L}" x2="${W-4}" y1="${yy}" y2="${yy}" stroke="${css("--line")}"/><text x="${L-4}" y="${yy+4}" font-size="10" text-anchor="end" fill="${css("--muted")}">${v>=1000?Math.round(v/100)/10+"k":Math.round(v*10)/10}</text>`; }
+  labels.forEach((lab,i) => {
+    const x0 = L + i*gw, bw = Math.min(16, gw/2 - 3);
+    [[pri[i], css("--pri"), "primary"], [base[i], css("--base"), "baseline"]].forEach(([v,col,who],j) => {
+      const x = x0 + gw/2 - bw + j*bw + (j? 1 : -1);
+      if(v === null || v === undefined){ s += `<text x="${x+bw/2}" y="${H-B-3}" font-size="9" text-anchor="middle" fill="${css("--muted")}">–</text>`; return; }
+      s += `<rect class="b" data-t="${esc(lab)} ${who}: ${fmt(v)}" x="${x}" y="${y(v)}" width="${bw}" height="${Math.max(0,H-B-y(v))}" rx="2" fill="${col}"/>`;
+    });
+    s += `<text x="${x0+gw/2}" y="${H-8}" font-size="10.5" text-anchor="middle" fill="${css("--muted")}">${esc(lab)}</text>`;
+  });
+  return s + `</svg>${opts.note ? `<div class="muted" style="font-size:12px">${opts.note}</div>` : ""}</div>`;
+}
+function wireTips(root){ root.querySelectorAll("rect.b").forEach(r => hoverTip(r, r.dataset.t)); }
+
+/* ---------- compact horizontal bars: rows of [label, value, colour var] */
+function hbars(title, rows, note){
+  const max = Math.max(1e-12, ...rows.map(r => r[1] || 0));
+  return `<div class="chart"><div style="font-weight:700;font-size:13px;margin:6px 0">${esc(title)}</div>` + rows.map(([lab,v,c]) =>
+    `<div class="row" style="gap:8px;margin:3px 0;flex-wrap:nowrap"><span style="width:150px;font-size:12.5px;color:var(--muted);flex:none">${esc(lab)}</span>
+     <span style="flex:1;background:#f1f4f7;border-radius:4px;height:16px;position:relative"><span style="position:absolute;inset:0 auto 0 0;width:${100*(v||0)/max}%;background:var(${c});border-radius:4px"></span></span>
+     <span class="mono" style="width:90px;text-align:right;flex:none">${fmt(v)}</span></div>`).join("") + (note ? `<div class="muted" style="font-size:12px;margin-top:4px">${note}</div>` : "") + `</div>`;
+}
+const ms = t => (t*1000).toFixed(t < 0.01 ? 2 : 1) + " ms";
+/* ---------- campaign */
+$("#campBtn").onclick = async () => {
+  if(!CASE) await loadCase(); if(!CASE) return;
+  let r; try{ r = await get("/api/campaign?id=" + encodeURIComponent(CASE.case_id), "Playing seven days (primary and baseline)…"); }catch(_){ return; }
+  const P = r.primary.days, Bd = r.baseline.days, C = r.compare;
+  const totalChecks = P.reduce((a,d) => a + d.checks.length, 0);
+  let h = `<div class="summary" style="margin-top:0">
+    <div class="kpi"><div class="k">Checks passed</div><div class="v">${totalChecks - r.violated}/${totalChecks} <span class="badge ${r.violated? "bad":"ok"}">${r.violated? r.violated+" violated":"all valid"}</span></div></div>
+    <div class="kpi"><div class="k">Supply trips</div><div class="v">${r.trips} <small>of 7 days</small></div></div>
+    <div class="kpi"><div class="k">Primary run</div><div class="v">${(1000*P.reduce((a,d)=>a+d.time_s,0)).toFixed(1)} <small>ms</small></div></div>
+    <div class="kpi"><div class="k">Algorithms</div><div class="v" style="font-size:12.5px;font-weight:500">${esc(Object.values(r.primary.algorithms).join(", "))}</div></div></div>
+    <h3>Day by day (primary plan)</h3><div class="days">`;
+  P.forEach(d => {
+    h += `<div class="day ${d.trip? "": "cut"}"><div class="d">Day ${d.day}</div><div class="ev">${esc(d.event)} · ${d.blocked} roads closed</div>
+      <dl><dt>Destination</dt><dd>${d.destination}</dd><dt>Reachable</dt><dd>${fmt(d.reachable)}</dd>
+      <dt>Route cost</dt><dd>${d.trip? fmt(d.route_cost): "<span style='color:var(--bad)'>cut off</span>"}</dd>
+      <dt>Load value</dt><dd>${d.load? fmt(d.load.value): "–"}</dd><dt>Windows</dt><dd>${d.windows.chosen}/${d.windows.available}</dd>
+      <dt>Alarm wait</dt><dd>${fmt(d.alarms.mean_wait)}</dd><dt>Cable</dt><dd>${fmt(d.cable.total_cable)}</dd></dl>
+      ${d.route ? `<div class="ops" title="route">route ${d.route.length > 8 ? d.route.slice(0,4).join("→")+"→…→"+d.route.slice(-2).join("→") : d.route.join("→")}</div>` : `<div class="ops">${esc(d.load_note || "")}</div>`}
+      <div>${d.checks.map(c => `<span class="pill ${c.ok?"ok":"bad"}" title="${esc(c.name)}">${c.ok?"✓":"✗"} ${esc(c.name.split(/[:,(]/)[0])}</span>`).join("")}</div></div>`;
+  });
+  h += `</div><h3>Primary against baseline</h3><div class="grid2" id="campCharts">`;
+  const days = C.map(x => "D" + x.day);
+  h += bars("Route cost (lower is better)", days, C.map(x=>x.route_cost[0]), C.map(x=>x.route_cost[1]), {note:"Baseline route = fewest roads, which can cost much more."});
+  h += bars("Load value carried (higher is better)", days, C.map(x=>x.load_value[0]), C.map(x=>x.load_value[1]));
+  h += bars("Rescue-window value (higher is better)", days, C.map(x=>x.window_value[0]), C.map(x=>x.window_value[1]));
+  h += bars("Mean alarm wait, ticks (lower is better)", days, C.map(x=>x.alarm_mean_wait[0]), C.map(x=>x.alarm_mean_wait[1]), {note:"Both queues release in the same order; only the cost of finding the next alarm differs."});
+  h += `</div><div class="tablewrap"><table><tr><th>Day</th><th class="num">Route cost P / B</th><th class="num">Load value P / B</th><th class="num">Window value P / B</th><th class="num">Alarm wait P / B</th><th class="num">Cable P / B</th></tr>`;
+  C.forEach(x => { h += `<tr><td>${x.day}</td>` + ["route_cost","load_value","window_value","alarm_mean_wait","cable_total"].map(k => `<td class="num">${fmt(x[k][0])} / ${fmt(x[k][1])}</td>`).join("") + `</tr>`; });
+  $("#campOut").innerHTML = h + `</table></div>`;
+  wireTips($("#campOut"));
+};
+
+/* ---------- modules */
+document.querySelectorAll("#modBtns button").forEach(b => b.onclick = () => {
+  MOD = b.dataset.m; document.querySelectorAll("#modBtns button").forEach(x => x.classList.toggle("on", x === b)); syncControls();
+});
+function syncControls(){ $("#targetBox").style.display = MOD === "B" ? "" : "none"; $("#waveBox").style.display = "BF".includes(MOD) ? "" : "none"; }
+syncControls();
+$("#modRun").onclick = async () => {
+  if(!CASE) await loadCase(); if(!CASE) return;
+  const q = `/api/module?id=${encodeURIComponent(CASE.case_id)}&m=${MOD}&target=${$("#target").value || 0}&wave=${$("#wave").value}`;
+  let r; try{ r = await get(q, "Running module " + MOD + "…"); }catch(_){ return; }
+  $("#modOut").innerHTML = ({A:viewA,B:viewB,C:viewC,D:viewD,E:viewE,F:viewF})[MOD](r);
+  wireTips($("#modOut")); if(MOD === "B") drawMap(r);
+};
+function opsLine(o){ return Object.entries(o).map(([k,v]) => k.replace(/_/g," ") + " " + fmt(v)).join(" · "); }
+function runCards(runs, main, unit){
+  return `<div class="cards">` + runs.map((x,i) => `<div class="card ${i? "base":"pri"}"><div class="t">${esc(x.algorithm)}</div>
+    <div class="big">${fmt(x[main])} <small class="muted" style="font-size:13px">${unit}</small></div>
+    <div class="muted">${ms(x.time_s)}</div><div class="ops">${opsLine(x.ops)}</div></div>`).join("") + `</div>`;
+}
+function viewA(r){
+  const [p,b] = r.runs, gap = p.value - b.value;
+  return `<h2>A · Relief inventory <span class="muted">capacity ${fmt(r.capacity)} kg, ${fmt(r.available)} crates</span></h2>` +
+    runCards(r.runs, "value", "value") +
+    `<p>Dynamic programming loads <b>${fmt(p.crates)}</b> crates (${fmt(p.weight)} kg); the greedy baseline loads ${fmt(b.crates)} (${fmt(b.weight)} kg). ` +
+    (gap > 0 ? `The greedy choice loses <b>${fmt(gap)}</b> value (${(100*gap/p.value).toFixed(1)}%).` : `Here greedy happens to match the optimum.`) + `</p>` +
+    `<div class="grid2">${hbars("Value carried", [["dynamic programming",p.value,"--pri"],["greedy",b.value,"--base"]])}${hbars("Weight used, kg", [["dynamic programming",p.weight,"--pri"],["greedy",b.weight,"--base"]])}</div>`;
+}
+function viewB(r){
+  const [d,bf] = r.runs;
+  let h = `<h2>B · Route planning <span class="muted">depot 0 → location ${r.destination}, ${esc(r.closures)}</span></h2>`;
+  if(!r.reached) return h + `<div class="card" style="border-left:4px solid var(--bad)"><b>Destination ${r.destination} is cut off.</b> Only ${fmt(r.reachable)} of ${fmt(r.V)} locations can be reached from the depot with ${fmt(r.blocked)} roads closed, so no route exists; the coordinator skips the supply trip instead of sending a truck.</div>`;
+  h += runCards(r.runs, "cost", "minutes incl. penalties");
+  h += `<p>Cheapest route: <span class="mono">${d.route.join(" → ")}</span> (${d.route.length-1} roads, cost <b>${fmt(d.cost)}</b>). ` +
+    `Fewest-roads route: <span class="mono">${r.fewest_route.join(" → ")}</span> (${r.fewest_route.length-1} roads, cost <b>${fmt(r.fewest_cost)}</b>). ` +
+    (r.fewest_cost > d.cost ? `Taking the shortest-looking route would cost <b>${fmt(r.fewest_cost - d.cost)}</b> more.` : `Both routes cost the same here.`) +
+    ` Bellman-Ford agrees with Dijkstra: <span class="badge ${bf.cost===d.cost?"ok":"bad"}">${bf.cost===d.cost?"same cost":"different!"}</span></p>`;
+  return h + `<div class="legend" style="margin:6px 0"><span><i class="sw" style="background:var(--pri)"></i>cheapest route (Dijkstra)</span><span><i class="sw" style="background:var(--base)"></i>fewest roads (BFS)</span><span><i class="sw" style="background:var(--bad)"></i>closed road</span><span>node colour: <b style="color:#7d3c98">D</b>epot/<b style="color:#1e8a52">H</b>ospital/<b style="color:#2471a3">S</b>helter/<b style="color:#7f8c8d">J</b>unction · size = penalty</span></div><svg id="map"></svg><div class="muted" style="font-size:12px">The map shows the two routes and their neighbouring locations only${r.map.truncated?" (the full graph is too large to draw)":""}; positions come from a force layout, not real coordinates. Hover a node or road for details.</div>`;
+}
+function drawMap(r){
+  const svg = $("#map"); if(!svg || !r.map) return;
+  const W = svg.clientWidth || 1000, H = 400, N = r.map.nodes, E = r.map.edges, idx = new Map(N.map((n,i) => [n.id,i]));
+  const R1 = r.runs[0].route || [], R2 = r.fewest_route || [];
+  const onR1 = new Set(R1), onR2 = new Set(R2);
+  const pos = N.map(() => ({x: W/2 + (Math.random()-.5)*W*.6, y: H/2 + (Math.random()-.5)*H*.6, fix:false}));
+  const pin = (path, yy) => path.forEach((v,i) => { const p = pos[idx.get(v)]; p.x = 50 + (W-100) * i / Math.max(1,path.length-1); p.y = yy; p.fix = true; });
+  pin(R2, H*0.68); pin(R1, H*0.32);
+  if(!R1.length){ const p = pos[idx.get(0)]; p.x = 60; p.y = H/2; p.fix = true; }
+  for(let it=0; it<350; it++){
+    const f = pos.map(() => [0,0]);
+    for(let i=0;i<N.length;i++) for(let j=i+1;j<N.length;j++){
+      let dx = pos[i].x-pos[j].x, dy = pos[i].y-pos[j].y, d2 = dx*dx+dy*dy+0.01, k = 900/d2;
+      f[i][0]+=dx*k; f[i][1]+=dy*k; f[j][0]-=dx*k; f[j][1]-=dy*k; }
+    E.forEach(e => { const a = idx.get(e.u), b = idx.get(e.v), dx = pos[b].x-pos[a].x, dy = pos[b].y-pos[a].y, d = Math.sqrt(dx*dx+dy*dy)+.01, k = (d-45)*0.6;
+      f[a][0]+=dx/d*k; f[a][1]+=dy/d*k; f[b][0]-=dx/d*k; f[b][1]-=dy/d*k; });
+    const step = 0.9 * (1 - it/350);
+    pos.forEach((p,i) => { if(p.fix) return; p.x += Math.max(-12,Math.min(12,f[i][0]*step*.3)); p.y += Math.max(-12,Math.min(12,f[i][1]*step*.3));
+      p.x = Math.max(14,Math.min(W-14,p.x)); p.y = Math.max(14,Math.min(H-14,p.y)); });
+  }
+  const onPath = (path, e) => { for(let i=0;i+1<path.length;i++) if((path[i]===e.u&&path[i+1]===e.v)||(path[i]===e.v&&path[i+1]===e.u)) return true; return false; };
+  const col = {D:"#7d3c98",H:"#1e8a52",S:"#2471a3",J:"#95a5a6"};
+  let s = "";
+  E.forEach(e => { const a = pos[idx.get(e.u)], b = pos[idx.get(e.v)], p1 = onPath(R1,e), p2 = onPath(R2,e);
+    const st = e.closed ? `stroke="${css("--bad")}" stroke-dasharray="4 3" stroke-width="1.6"` : p1 ? `stroke="${css("--pri")}" stroke-width="4"` : p2 ? `stroke="${css("--base")}" stroke-width="3.5" stroke-dasharray="7 4"` : `stroke="#c3ccd5" stroke-width="1"`;
+    s += `<line class="e" data-t="road ${e.no}: ${e.u}–${e.v}, ${e.minutes} min${e.closed?" (closed)":""}" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" ${st}/>`;
+    if(p1 && p2) s += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${css("--base")}" stroke-width="1.6" stroke-dasharray="6 5"/>`; });
+  N.forEach((n,i) => { const p = pos[i], key = n.id===0 || n.id===r.destination, rr = 4 + Math.min(6, n.penalty/4) + (key?3:0);
+    s += `<circle class="n" data-t="location ${n.id} (${n.type}), penalty ${n.penalty}${onR1.has(n.id)?", on cheapest route":""}${onR2.has(n.id)?", on fewest-roads route":""}" cx="${p.x}" cy="${p.y}" r="${rr}" fill="${col[n.type]||"#999"}" stroke="#fff" stroke-width="1.5"/>`;
+    if(key || onR1.has(n.id) || onR2.has(n.id)) s += `<text x="${p.x}" y="${p.y-rr-3}" font-size="${key?12:10}" font-weight="${key?700:500}" text-anchor="middle" fill="${css("--ink")}">${n.id===0?"depot 0":n.id===r.destination?"dest "+n.id:n.id}</text>`; });
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = s;
+  svg.querySelectorAll(".n,.e").forEach(el => hoverTip(el, el.dataset.t));
+}
+function viewC(r){
+  const R = r.runs;
+  return `<h2>C · Rescue scheduling <span class="muted">${fmt(r.available)} windows offered</span></h2>
+    <h3>Most windows (count)</h3>${runCards(R.slice(0,2), "windows", "windows")}
+    <h3>Most total value</h3>${runCards(R.slice(2), "value", "value")}
+    <p>Binary-search DP and linear-scan DP give the same value (<span class="badge ${R[2].value===R[3].value?"ok":"bad"}">${R[2].value===R[3].value?"agree":"differ"}</span>); highest-value-first collects ${fmt(R[4].value)}, <b>${fmt(R[2].value - R[4].value)}</b> less than the optimum.</p>
+    <div class="grid2">${hbars("Windows chosen", [["earliest finish",R[0].windows,"--pri"],["earliest start",R[1].windows,"--base"]])}${hbars("Total value", [["DP + binary search",R[2].value,"--pri"],["DP + linear scan",R[3].value,"--pri"],["highest value first",R[4].value,"--base"]])}</div>`;
+}
+function viewD(r){
+  const [h,l] = r.runs;
+  const cmp = o => (o.heap_comparisons ?? o.comparisons ?? 0);
+  return `<h2>D · Emergency queue <span class="muted">${fmt(r.alarms)} alarms</span></h2>${runCards(r.runs, "max_backlog", "max backlog")}
+    <p>Both queues release alarms in the same order (mean wait ${fmt(h.mean_wait)} ticks, urgent alarms ${fmt(h.mean_wait_urgent)}); the heap needs <b>${fmt(cmp(h.ops))}</b> comparisons, the linear scan <b>${fmt(cmp(l.ops))}</b>.</p>
+    <h3>First alarms released</h3><div class="tablewrap"><table><tr><th>Tick</th>${h.first.map(f=>`<td class="num">${f.tick}</td>`).join("")}</tr><tr><th>Alarm</th>${h.first.map(f=>`<td class="num">${f.alarm}</td>`).join("")}</tr><tr><th>Priority</th>${h.first.map(f=>`<td class="num">${f.priority}</td>`).join("")}</tr></table></div>
+    <div class="grid2">${hbars("Comparisons", [["binary heap",cmp(h.ops),"--pri"],["linear scan",cmp(l.ops),"--base"]])}${hbars("Time, ms", [["binary heap",+(h.time_s*1000).toFixed(2),"--pri"],["linear scan",+(l.time_s*1000).toFixed(2),"--base"]])}</div>`;
+}
+function viewE(r){
+  let h = `<h2>E · Radio logs <span class="muted">${fmt(r.log_length)} characters</span></h2>
+    <div class="mono muted" style="word-break:break-all;margin-bottom:8px">${esc(r.log_preview)}…</div>
+    <h3>Pattern search: KMP against naive</h3><div class="tablewrap"><table><tr><th>#</th><th>Pattern</th><th class="num">Expected</th><th class="num">Found</th><th>Agree</th><th class="num">KMP comparisons</th><th class="num">Naive comparisons</th><th>First positions</th></tr>`;
+  r.patterns.forEach(p => { h += `<tr><td>${p.no}</td><td class="mono">${esc(p.pattern)}</td><td class="num">${p.expected}</td><td class="num">${p.found}</td><td><span class="badge ${p.agree && p.found===p.expected?"ok":"bad"}">${p.agree && p.found===p.expected?"✓":"✗"}</span></td><td class="num">${fmt(p.kmp_comparisons)}</td><td class="num">${fmt(p.naive_comparisons)}</td><td class="mono">${p.positions.slice(0,5).join(", ")}${p.positions.length>5?"…":""}</td></tr>`; });
+  h += `</table></div>`;
+  const e = r.edit; let top = "", bot = "", mid = "";
+  e.script.forEach(op => { const t = op[0];
+    if(t === "keep"){ top += esc(op[2]); bot += esc(op[2]); mid += " "; }
+    else if(t === "replace"){ top += `<span class="r">${esc(op[2])}</span>`; bot += `<span class="r">${esc(op[3])}</span>`; mid += "~"; }
+    else if(t === "insert"){ top += `<span class="i">-</span>`; bot += `<span class="i">${esc(op[2])}</span>`; mid += "+"; }
+    else { top += `<span class="x">${esc(op[2])}</span>`; bot += `<span class="x">-</span>`; mid += "x"; } });
+  h += `<h3>Report comparison: edit distance <b>${e.distance}</b> ${e.bound!=null?`<span class="muted">(dataset bound ${e.bound})</span> <span class="badge ${e.distance<=e.bound?"ok":"bad"}">${e.distance<=e.bound?"within bound":"over bound"}</span>`:""}</h3>
+    <div class="legend" style="margin-bottom:4px"><span><i class="sw" style="background:#fde2b8"></i>replace</span><span><i class="sw" style="background:#cfe9d8"></i>insert</span><span><i class="sw" style="background:#f8cfca"></i>delete</span></div>
+    <div class="align">report A  ${top}\nreport B  ${bot}\n          ${mid}</div>`;
+  const [hu, sf] = r.codes;
+  h += `<h3>Compression: Huffman against Shannon-Fano</h3><div class="grid2"><div>${hbars("Total bits", [["fixed length",r.fixed_bits,"--muted"],["Huffman",hu.total_bits,"--pri"],["Shannon-Fano",sf.total_bits,"--base"]], `Fixed-length code (${r.alphabet} symbols): ${fmt(r.fixed_bits)} bits. Huffman saves ${(100*(1-hu.total_bits/r.fixed_bits)).toFixed(1)}%; Shannon-Fano uses ${fmt(sf.total_bits-hu.total_bits)} bits more.`)}</div>
+    <div class="tablewrap"><table><tr><th>Symbol</th><th>Huffman code</th></tr>${hu.codes.map(([s,c]) => `<tr><td class="mono">${s===" "?"␣":esc(s)}</td><td class="mono">${c}</td></tr>`).join("")}</table></div></div>`;
+  return h;
+}
+function viewF(r){
+  const [p,k] = r.runs;
+  return `<h2>F · Network planning <span class="muted">${esc(r.closures)}</span></h2>${runCards(r.runs, "total_cable", "cable")}
+    <p>Prim and Kruskal both link <b>${fmt(p.linked)}</b> of ${fmt(r.V)} locations with ${fmt(p.roads)} roads; total cable ${fmt(p.total_cable)} against ${fmt(k.total_cable)} <span class="badge ${p.total_cable===k.total_cable?"ok":"bad"}">${p.total_cable===k.total_cable?"same minimum":"different!"}</span>. Closed roads are left out; locations cut off from the depot are not linked.</p>
+    ${hbars("Time, ms", [["Prim",+(p.time_s*1000).toFixed(2),"--pri"],["Kruskal",+(k.time_s*1000).toFixed(2),"--base"]])}`;
+}
+
+/* ---------- experiments */
+let expLoaded = null;
+async function loadExperiments(){
+  if(!expLoaded){ try{ expLoaded = await get("/api/experiments", "Reading results…"); }catch(_){ $("#expOut").innerHTML = `<div class="empty">No experiment results to show.</div>`; return; } }
+  const r = expLoaded;
+  let h = `<div class="tablewrap"><table><tr><th>Experiment</th><th>Algorithm</th><th class="num">Time slope</th><th class="num">95% interval</th><th class="num">R²</th><th class="num">Ops slope</th><th style="width:28%">Slope</th></tr>`;
+  r.fits.forEach(f => { const w = Math.max(0, Math.min(100, f.slope / 3 * 100));
+    h += `<tr><td class="mono">${esc(f.experiment)}</td><td class="mono">${esc(f.algorithm)}</td><td class="num"><b>${f.slope.toFixed(2)}</b></td><td class="num">${f.ci[0].toFixed(2)} – ${f.ci[1].toFixed(2)}</td><td class="num">${f.r2.toFixed(3)}</td><td class="num">${f.ops_slope==null?"–":f.ops_slope.toFixed(2)}</td>
+    <td><svg viewBox="0 0 100 10" width="100%" height="12" preserveAspectRatio="none"><rect x="0" y="3" width="100" height="4" fill="${css("--line")}"/><rect x="0" y="3" width="${w}" height="4" fill="${css("--pri")}"/><line x1="33.3" x2="33.3" y1="0" y2="10" stroke="${css("--muted")}" stroke-width=".6"/><line x1="66.7" x2="66.7" y1="0" y2="10" stroke="${css("--muted")}" stroke-width=".6"/></svg></td></tr>`; });
+  h += `</table></div><div class="muted" style="font-size:12px;margin-top:4px">Bar marks at slope 1 and 2.</div><h3>Plots</h3><div class="gallery">`;
+  const flt = $("#plotFilter").value;
+  r.plots.filter(p => !flt || p.includes("_" + flt + ".")).forEach(p => { h += `<figure><img loading="lazy" src="/plots/${encodeURIComponent(p)}" alt="${esc(p)}"><figcaption>${esc(p)}</figcaption></figure>`; });
+  $("#expOut").innerHTML = h + `</div>`;
+}
+$("#plotFilter").onchange = loadExperiments;
+
+/* ---------- start */
+(async () => {
+  let info; try{ info = await get("/api/info", "Starting…"); }catch(_){ $("#meta").textContent = "server not reachable"; return; }
+  $("#meta").textContent = `${info.dataset} · seed ${info.seed}`;
+  $("#presets").innerHTML = info.presets.map(p => `<button class="chip" data-id="${esc(p.id)}" title="${esc(p.label)}"><b>${esc(p.id)}</b> ${esc(p.label.split(",")[0])}</button>`).join("");
+  $("#caseList").innerHTML = info.presets.map(p => `<option value="${esc(p.id)}">${esc(p.label)}</option>`).join("");
+  document.querySelectorAll("#presets .chip").forEach(b => b.onclick = () => loadCase(b.dataset.id));
+  loadCase("65-48");
+})();
+</script>
+</body>
+</html>

@@ -2,6 +2,7 @@
 
 Hifsa Khattak (24I-2511), Khadija Bhatti (24I-2606), Adina Ahmad (24I-2594), section DS-A.
 Repository: see `repository.txt`. Iteration 1 files are in `data/iteration1/` and `proposal/`.
+Final report: `report.pdf`.
 
 The engine implements decision modules **A, B, C, D, E and F** and the seven-day campaign
 on the LIFELINE master dataset. All core algorithms are written from first principles
@@ -40,6 +41,7 @@ All commands below are run from the repository root. On Windows use `py` instead
 | List the experiments | `python3 -m lifeline.experiments.run --list` |
 | Run one experiment | `python3 -m lifeline.experiments.run --experiment A_knapsack` |
 | Combine results, fits, plots | `python3 -m lifeline.experiments.analyze` |
+| **Interface (bonus, Section 11)** | `cd src` then `python3 -m lifeline.ui` and open http://127.0.0.1:8765 (`--port 8766` if busy) |
 
 Seeds: the only randomness is the synthetic networks of experiments B and F, seeded with
 the group seed 65 (`random.Random("LIFELINE-net|65|V")`). Samples use positions
@@ -54,6 +56,7 @@ the group seed 65 (`random.Random("LIFELINE-net|65|V")`). Samples use positions
 | `src/lifeline/structures.py` | Binary heap, merge sort, union-find, operation counters |
 | `src/lifeline/modules/` | **Decision modules**: `inventory` (A), `routes` (B), `scheduling` (C), `alarms` (D), `radio` (E), `cable` (F) |
 | `src/lifeline/campaign.py`, `__main__.py` | **Campaign coordinator** and command-line interface |
+| `src/lifeline/ui/` | **Interface (bonus)**: local web server (standard library only) and one page: case loader, modules A-F side by side with their baselines, route map, seven-day campaign, experiment fits and plots |
 | `src/lifeline/experiments/` | Experiment inputs (samples, pools, synthetic graphs), measurement, analysis, plots |
 | `tests/` | Unit, integration, reference, malformed-input, trap and fault-injection tests |
 | `results/` | `results.csv`, `fits.csv`, `comparison.md`, `hardware.md`, plots, campaign outputs, fault-injection output |
@@ -164,3 +167,5 @@ Evidence: `results/raw/*.csv` (one file per experiment, with the machine in the 
 * Memory is measured with tracemalloc (Python allocations only).
 * The campaign uses modules A, B, C, D and F; module E is evaluated on its own.
 * Modules G, H and I of the proposal are not implemented.
+* The interface runs on this computer only (127.0.0.1). Its route map draws the two routes and their
+  neighbourhood with a force layout: the dataset has no coordinates, so positions are not geography.
