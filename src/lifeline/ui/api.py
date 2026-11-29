@@ -18,7 +18,7 @@ PRESETS = [("65-04", "tier S, landslide corridor (cut off on days 6 and 7)"),
            ("65-48", "tier X, shortest-looks-cheapest trap"),
            ("65-49", "tier X, near-miss radio trap")]
 RESULTS = os.path.join(REPO_ROOT, "results")
-MAP_LIMIT = 140                     # locations drawn on the route map
+MAP_LIMIT = 90                      # locations drawn on the route map
 
 
 class ApiError(Exception):
@@ -129,7 +129,7 @@ def _mod_b(c, target=0, wave=None):
     out = {"title": "Route planning", "destination": dest, "target": target, "closures": label,
            "blocked": len(blocked), "reachable": len(r["reachable"]), "V": c.V, "reached": r["reached"],
            "runs": runs, "fewest_route": r["fewest_route"], "fewest_cost": r["fewest_cost"]}
-    out["map"] = _route_map(c, blocked, [r["route"] or [], r["fewest_route"] or []], dest)
+    out["map"] = _route_map(c, blocked, [r["route"] or [0], r["fewest_route"] or [dest]], dest)
     return out
 
 
@@ -148,7 +148,7 @@ def _route_map(c, blocked, paths, dest):
         if v not in keep:
             keep.append(v)
     frontier = list(keep)
-    for _hop in range(2):                      # neighbours, then their neighbours
+    while frontier and len(keep) < MAP_LIMIT:  # grow outwards from the routes, hop by hop
         nxt = []
         for v in frontier:
             for w, _no, _m in sorted(adj.get(v, [])):

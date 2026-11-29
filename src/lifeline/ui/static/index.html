@@ -10,7 +10,16 @@
   --navy:#0f2d4a; --pri:#1f6fb5; --pri-soft:#dcebf8; --base:#d9822b; --base-soft:#fbead8;
   --ok:#1e8a52; --ok-soft:#dff3e8; --bad:#c0392b; --bad-soft:#fbe3e0; --warn:#9a6b00;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --soft:#f6f8fa; --card:#fbfcfd; --field:#ffffff; --cut:#fff7f5; --cut-line:#f1c7bf; --track:#f1f4f7; --mapbg:#fcfdfe; --edge:#c3ccd5;
 }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0d141c; --panel:#141e29; --ink:#e4ebf2; --muted:#8fa1b3; --line:#263444; --navy:#2a5d8f;
+  --pri:#4a9be0; --pri-soft:#1c3550; --base:#f0a04b; --base-soft:#3a2a17; --ok:#4cc38a; --ok-soft:#173327; --bad:#f07167; --bad-soft:#3a1d1b;
+  --soft:#1b2734; --card:#18232f; --field:#0f1821; --cut:#2a1b1b; --cut-line:#5a2d2a; --track:#223040; --mapbg:#101922; --edge:#3a4b5d; }}
+:root[data-theme="dark"]{
+  --bg:#0d141c; --panel:#141e29; --ink:#e4ebf2; --muted:#8fa1b3; --line:#263444; --navy:#2a5d8f;
+  --pri:#4a9be0; --pri-soft:#1c3550; --base:#f0a04b; --base-soft:#3a2a17; --ok:#4cc38a; --ok-soft:#173327; --bad:#f07167; --bad-soft:#3a1d1b;
+  --soft:#1b2734; --card:#18232f; --field:#0f1821; --cut:#2a1b1b; --cut-line:#5a2d2a; --track:#223040; --mapbg:#101922; --edge:#3a4b5d; }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 header{background:linear-gradient(120deg,#0b2238,#123c62);color:#fff;padding:14px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
@@ -22,17 +31,17 @@ main{max-width:1260px;margin:0 auto;padding:18px 20px 40px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:16px}
 .casebar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .casebar label{font-weight:600}
-input[type=text],select{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;min-width:0}
+input[type=text],select{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);min-width:0}
 #caseInput{width:120px;font-family:var(--mono)}
 button{font:inherit;cursor:pointer;border:1px solid var(--pri);background:var(--pri);color:#fff;border-radius:8px;padding:7px 14px;font-weight:600}
-button.ghost{background:#fff;color:var(--pri)}
+button.ghost{background:var(--field);color:var(--pri)}
 button:disabled{opacity:.5;cursor:wait}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{border:1px solid var(--line);background:#f6f8fa;color:var(--ink);font-weight:500;padding:4px 10px;border-radius:999px;font-size:12.5px}
+.chip{border:1px solid var(--line);background:var(--soft);color:var(--ink);font-weight:500;padding:4px 10px;border-radius:999px;font-size:12.5px}
 .chip b{font-family:var(--mono)}
 .chip:hover{border-color:var(--pri)}
 .summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin-top:14px}
-.kpi{background:#f6f8fa;border-radius:10px;padding:8px 12px}
+.kpi{background:var(--soft);border-radius:10px;padding:8px 12px}
 .kpi .k{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .kpi .v{font-size:18px;font-weight:700}
 .kpi .v small{font-size:12px;font-weight:500;color:var(--muted)}
@@ -48,12 +57,12 @@ h3{font-size:14px;margin:16px 0 8px}
 @media(max-width:860px){.grid2{grid-template-columns:1fr}}
 table{border-collapse:collapse;width:100%;font-size:13px}
 th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{font-size:12px;color:var(--muted);font-weight:600;background:#f6f8fa}
+th{font-size:12px;color:var(--muted);font-weight:600;background:var(--soft)}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .tablewrap{overflow-x:auto}
 .days{display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:10px;overflow-x:auto;padding-bottom:4px}
-.day{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fbfcfd;min-width:150px;position:relative}
-.day.cut{background:#fff7f5;border-color:#f1c7bf}
+.day{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card);min-width:150px;position:relative}
+.day.cut{background:var(--cut);border-color:var(--cut-line)}
 .day .d{font-weight:700}
 .day .ev{font-size:12px;color:var(--muted)}
 .day dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:2px 8px;font-size:12.5px}
@@ -68,7 +77,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .legend{display:flex;gap:14px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
 .sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-.card{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fbfcfd}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--card)}
 .card.pri{border-left:4px solid var(--pri)}
 .card.base{border-left:4px solid var(--base)}
 .card .t{font-weight:700;margin-bottom:6px}
@@ -76,15 +85,15 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .mono{font-family:var(--mono);font-size:12.5px}
 .ops{font-family:var(--mono);font-size:11.5px;color:var(--muted);word-break:break-word}
 .modbtns{display:flex;gap:6px;flex-wrap:wrap}
-.modbtns button{background:#fff;color:var(--ink);border-color:var(--line)}
+.modbtns button{background:var(--field);color:var(--ink);border-color:var(--line)}
 .modbtns button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .modbtns button b{font-family:var(--mono);margin-right:4px}
-#map{width:100%;height:400px;border:1px solid var(--line);border-radius:10px;background:#fcfdfe}
-.align{font-family:var(--mono);font-size:12.5px;line-height:1.6;white-space:pre;overflow-x:auto;background:#f6f8fa;border-radius:8px;padding:8px 10px}
-.align .r{background:#fde2b8}.align .i{background:#cfe9d8}.align .x{background:#f8cfca}
+#map{width:100%;height:460px;border:1px solid var(--line);border-radius:10px;background:var(--mapbg)}
+.align{font-family:var(--mono);font-size:12.5px;line-height:1.6;white-space:pre;overflow-x:auto;background:var(--soft);border-radius:8px;padding:8px 10px}
+.align .r{background:#fde2b8;color:#17212b}.align .i{background:#cfe9d8;color:#17212b}.align .x{background:#f8cfca;color:#17212b}
 .chart{max-width:560px}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.gallery figure{margin:0;border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff}
+.gallery figure{margin:0;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--field)}
 .gallery img{width:100%;display:block}
 .gallery figcaption{font-size:12px;color:var(--muted);margin-top:4px;font-family:var(--mono)}
 .err{display:none;background:var(--bad-soft);color:var(--bad);border:1px solid #f1b9b1;padding:10px 14px;border-radius:10px;margin-bottom:14px;font-weight:600}
@@ -92,19 +101,38 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .empty{padding:30px;text-align:center;color:var(--muted)}
 #busy{position:fixed;inset:0;background:rgba(15,45,74,.18);display:none;place-items:center;z-index:9}
 #busy.on{display:grid}
-#busy .box{background:#fff;border-radius:12px;padding:16px 22px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.15);font-weight:600}
+#busy .box{background:var(--panel);border-radius:12px;padding:16px 22px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.15);font-weight:600}
 .spin{width:22px;height:22px;border:3px solid var(--pri-soft);border-top-color:var(--pri);border-radius:50%;animation:s .8s linear infinite}
 @keyframes s{to{transform:rotate(360deg)}}
 svg text{font-family:system-ui,sans-serif}
 .tip{position:fixed;pointer-events:none;background:#17212b;color:#fff;font-size:12px;padding:5px 8px;border-radius:6px;display:none;z-index:10}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}80%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.seg{animation:draw .45s ease-out forwards}
+.fade{opacity:0;animation:fadein .6s ease forwards}
+.day{transition:opacity .35s, transform .35s, box-shadow .35s}
+.day.wait{opacity:.28;transform:translateY(6px)}
+.day.live{box-shadow:0 0 0 2px var(--pri)}
+.day .pill{animation:pop .35s ease both}
+.kpi .v{transition:color .3s}
+.hero{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;opacity:.85;margin-top:2px}
+.hero b{font-weight:700}
+#themeBtn{margin-left:10px;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);padding:5px 10px;font-weight:500}
+.progress{height:4px;background:var(--track);border-radius:4px;overflow:hidden;margin:6px 0 10px}
+.progress i{display:block;height:100%;width:0;background:var(--pri);transition:width .5s}
+@media (prefers-reduced-motion: reduce){.seg,.fade,.day .pill{animation:none;opacity:1;stroke-dashoffset:0}.day.wait{opacity:1;transform:none}}
+@media(max-width:640px){header{padding:12px 16px}main{padding:14px 12px 30px}.hero{display:none}}
 footer{text-align:center;color:var(--muted);font-size:12px;margin-top:10px}
 </style>
 </head>
 <body>
 <header>
   <div class="mark" aria-hidden="true">+</div>
-  <div><h1>LIFELINE</h1><div class="sub">Relief-command engine · DAA project · Group 65</div></div>
+  <div><h1>LIFELINE</h1><div class="sub">Relief-command engine · DAA project · Group 65</div>
+    <div class="hero"><span><b>6</b> decision modules</span><span><b>own</b> heap, merge sort, union-find</span><span><b>281</b> tests</span><span><b>10</b> experiments</span></div></div>
   <div class="meta" id="meta">loading…</div>
+  <button id="themeBtn" title="Switch light / dark">◐ Theme</button>
 </header>
 <main>
   <div class="err" id="err" role="alert"></div>
@@ -193,6 +221,14 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;
 const fmt = v => v === null || v === undefined ? "–" : (typeof v === "number" ? (Number.isInteger(v) ? v.toLocaleString() : v.toLocaleString(undefined,{maximumFractionDigits:2})) : esc(v));
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 let CASE = null, MOD = "A", busyN = 0;
+const LAST = {camp: null, mod: null};
+function setTheme(t){ if(t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
+  try{ t ? localStorage.setItem("lifeline-theme", t) : localStorage.removeItem("lifeline-theme"); }catch(_){}
+  if(LAST.camp) renderCampaign(LAST.camp, false); if(LAST.mod) renderModule(LAST.mod.m, LAST.mod.r); }
+try{ const t = localStorage.getItem("lifeline-theme"); if(t) document.documentElement.dataset.theme = t; }catch(_){}
+document.getElementById("themeBtn").onclick = () => {
+  const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  setTheme(dark ? "light" : "dark"); };
 
 function busy(on, msg){ busyN += on ? 1 : -1; $("#busyMsg").textContent = msg || "Working…";
   $("#busy").classList.toggle("on", busyN > 0); document.querySelectorAll("button").forEach(b => b.disabled = busyN > 0); }
@@ -225,7 +261,7 @@ document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => {
 async function loadCase(id){
   id = (id ?? $("#caseInput").value).trim(); $("#caseInput").value = id;
   let c; try{ c = await get("/api/case?id=" + encodeURIComponent(id), "Loading case " + id + "…"); }catch(_){ return; }
-  CASE = c;
+  CASE = c; LAST.camp = LAST.mod = null;
   const t = Object.entries(c.location_types).map(([k,v]) => k + " " + v).join(" · ");
   $("#summary").innerHTML = [
     ["Case", c.case_id + " <small>tier " + c.tier + "</small>"], ["Scenario", esc(c.scenario_name)],
@@ -267,7 +303,7 @@ function hbars(title, rows, note){
   const max = Math.max(1e-12, ...rows.map(r => r[1] || 0));
   return `<div class="chart"><div style="font-weight:700;font-size:13px;margin:6px 0">${esc(title)}</div>` + rows.map(([lab,v,c]) =>
     `<div class="row" style="gap:8px;margin:3px 0;flex-wrap:nowrap"><span style="width:150px;font-size:12.5px;color:var(--muted);flex:none">${esc(lab)}</span>
-     <span style="flex:1;background:#f1f4f7;border-radius:4px;height:16px;position:relative"><span style="position:absolute;inset:0 auto 0 0;width:${100*(v||0)/max}%;background:var(${c});border-radius:4px"></span></span>
+     <span style="flex:1;background:var(--track);border-radius:4px;height:16px;position:relative"><span style="position:absolute;inset:0 auto 0 0;width:${100*(v||0)/max}%;background:var(${c});border-radius:4px"></span></span>
      <span class="mono" style="width:90px;text-align:right;flex:none">${fmt(v)}</span></div>`).join("") + (note ? `<div class="muted" style="font-size:12px;margin-top:4px">${note}</div>` : "") + `</div>`;
 }
 const ms = t => (t*1000).toFixed(t < 0.01 ? 2 : 1) + " ms";
@@ -275,6 +311,9 @@ const ms = t => (t*1000).toFixed(t < 0.01 ? 2 : 1) + " ms";
 $("#campBtn").onclick = async () => {
   if(!CASE) await loadCase(); if(!CASE) return;
   let r; try{ r = await get("/api/campaign?id=" + encodeURIComponent(CASE.case_id), "Playing seven days (primary and baseline)…"); }catch(_){ return; }
+  LAST.camp = r; renderCampaign(r, true);
+};
+function renderCampaign(r, animate){
   const P = r.primary.days, Bd = r.baseline.days, C = r.compare;
   const totalChecks = P.reduce((a,d) => a + d.checks.length, 0);
   let h = `<div class="summary" style="margin-top:0">
@@ -282,9 +321,10 @@ $("#campBtn").onclick = async () => {
     <div class="kpi"><div class="k">Supply trips</div><div class="v">${r.trips} <small>of 7 days</small></div></div>
     <div class="kpi"><div class="k">Primary run</div><div class="v">${(1000*P.reduce((a,d)=>a+d.time_s,0)).toFixed(1)} <small>ms</small></div></div>
     <div class="kpi"><div class="k">Algorithms</div><div class="v" style="font-size:12.5px;font-weight:500">${esc(Object.values(r.primary.algorithms).join(", "))}</div></div></div>
-    <h3>Day by day (primary plan)</h3><div class="days">`;
+    <div class="row" style="justify-content:space-between;margin-top:16px"><h3 style="margin:0">Day by day (primary plan)</h3><button class="ghost" id="playBtn">▶ Replay the week</button></div>
+    <div class="progress"><i id="prog"></i></div><div class="days">`;
   P.forEach(d => {
-    h += `<div class="day ${d.trip? "": "cut"}"><div class="d">Day ${d.day}</div><div class="ev">${esc(d.event)} · ${d.blocked} roads closed</div>
+    h += `<div class="day ${d.trip? "": "cut"}${animate? " wait": ""}"><div class="d">Day ${d.day} ${d.trip? "🚚": "⛔"}</div><div class="ev">${esc(d.event)} · ${d.blocked} roads closed</div>
       <dl><dt>Destination</dt><dd>${d.destination}</dd><dt>Reachable</dt><dd>${fmt(d.reachable)}</dd>
       <dt>Route cost</dt><dd>${d.trip? fmt(d.route_cost): "<span style='color:var(--bad)'>cut off</span>"}</dd>
       <dt>Load value</dt><dd>${d.load? fmt(d.load.value): "–"}</dd><dt>Windows</dt><dd>${d.windows.chosen}/${d.windows.available}</dd>
@@ -302,7 +342,22 @@ $("#campBtn").onclick = async () => {
   C.forEach(x => { h += `<tr><td>${x.day}</td>` + ["route_cost","load_value","window_value","alarm_mean_wait","cable_total"].map(k => `<td class="num">${fmt(x[k][0])} / ${fmt(x[k][1])}</td>`).join("") + `</tr>`; });
   $("#campOut").innerHTML = h + `</table></div>`;
   wireTips($("#campOut"));
-};
+  $("#playBtn").onclick = () => playWeek();
+  if(animate) playWeek(); else $("#prog").style.width = "100%";
+}
+let playTimer = null;
+function playWeek(){
+  const cards = [...document.querySelectorAll("#campOut .day")]; clearInterval(playTimer);
+  cards.forEach(c => { c.classList.add("wait"); c.classList.remove("live"); }); $("#prog").style.width = "0";
+  let k = 0;
+  playTimer = setInterval(() => {
+    if(k > 0) cards[k-1].classList.remove("live");
+    if(k >= cards.length){ clearInterval(playTimer); return; }
+    cards[k].classList.remove("wait"); cards[k].classList.add("live");
+    cards[k].querySelectorAll(".pill").forEach((p,j) => p.style.animationDelay = (j*0.08) + "s");
+    $("#prog").style.width = (100*(k+1)/cards.length) + "%"; k++;
+  }, 520);
+}
 
 /* ---------- modules */
 document.querySelectorAll("#modBtns button").forEach(b => b.onclick = () => {
@@ -314,9 +369,12 @@ $("#modRun").onclick = async () => {
   if(!CASE) await loadCase(); if(!CASE) return;
   const q = `/api/module?id=${encodeURIComponent(CASE.case_id)}&m=${MOD}&target=${$("#target").value || 0}&wave=${$("#wave").value}`;
   let r; try{ r = await get(q, "Running module " + MOD + "…"); }catch(_){ return; }
-  $("#modOut").innerHTML = ({A:viewA,B:viewB,C:viewC,D:viewD,E:viewE,F:viewF})[MOD](r);
-  wireTips($("#modOut")); if(MOD === "B") drawMap(r);
+  LAST.mod = {m: MOD, r}; renderModule(MOD, r);
 };
+function renderModule(m, r){
+  $("#modOut").innerHTML = ({A:viewA,B:viewB,C:viewC,D:viewD,E:viewE,F:viewF})[m](r);
+  wireTips($("#modOut")); if(m === "B") drawMap(r);
+}
 function opsLine(o){ return Object.entries(o).map(([k,v]) => k.replace(/_/g," ") + " " + fmt(v)).join(" · "); }
 function runCards(runs, main, unit){
   return `<div class="cards">` + runs.map((x,i) => `<div class="card ${i? "base":"pri"}"><div class="t">${esc(x.algorithm)}</div>
@@ -334,45 +392,72 @@ function viewA(r){
 function viewB(r){
   const [d,bf] = r.runs;
   let h = `<h2>B · Route planning <span class="muted">depot 0 → location ${r.destination}, ${esc(r.closures)}</span></h2>`;
-  if(!r.reached) return h + `<div class="card" style="border-left:4px solid var(--bad)"><b>Destination ${r.destination} is cut off.</b> Only ${fmt(r.reachable)} of ${fmt(r.V)} locations can be reached from the depot with ${fmt(r.blocked)} roads closed, so no route exists; the coordinator skips the supply trip instead of sending a truck.</div>`;
+  if(!r.reached) return h + `<div class="card" style="border-left:4px solid var(--bad)"><b>Destination ${r.destination} is cut off.</b> Only ${fmt(r.reachable)} of ${fmt(r.V)} locations can be reached from the depot with ${fmt(r.blocked)} roads closed, so no route exists; the coordinator skips the supply trip instead of sending a truck.</div>` + mapBlock(r, true);
   h += runCards(r.runs, "cost", "minutes incl. penalties");
   h += `<p>Cheapest route: <span class="mono">${d.route.join(" → ")}</span> (${d.route.length-1} roads, cost <b>${fmt(d.cost)}</b>). ` +
     `Fewest-roads route: <span class="mono">${r.fewest_route.join(" → ")}</span> (${r.fewest_route.length-1} roads, cost <b>${fmt(r.fewest_cost)}</b>). ` +
     (r.fewest_cost > d.cost ? `Taking the shortest-looking route would cost <b>${fmt(r.fewest_cost - d.cost)}</b> more.` : `Both routes cost the same here.`) +
     ` Bellman-Ford agrees with Dijkstra: <span class="badge ${bf.cost===d.cost?"ok":"bad"}">${bf.cost===d.cost?"same cost":"different!"}</span></p>`;
-  return h + `<div class="legend" style="margin:6px 0"><span><i class="sw" style="background:var(--pri)"></i>cheapest route (Dijkstra)</span><span><i class="sw" style="background:var(--base)"></i>fewest roads (BFS)</span><span><i class="sw" style="background:var(--bad)"></i>closed road</span><span>node colour: <b style="color:#7d3c98">D</b>epot/<b style="color:#1e8a52">H</b>ospital/<b style="color:#2471a3">S</b>helter/<b style="color:#7f8c8d">J</b>unction · size = penalty</span></div><svg id="map"></svg><div class="muted" style="font-size:12px">The map shows the two routes and their neighbouring locations only${r.map.truncated?" (the full graph is too large to draw)":""}; positions come from a force layout, not real coordinates. Hover a node or road for details.</div>`;
+  return h + mapBlock(r, false);
+}
+function mapBlock(r, cut){
+  return `<div class="legend" style="margin:10px 0 6px"><span><i class="sw" style="background:var(--pri)"></i>cheapest route (Dijkstra)</span><span><i class="sw" style="background:var(--base)"></i>fewest roads (BFS)</span><span><i class="sw" style="background:var(--bad)"></i>closed road</span><span>node colour: <b style="color:#7d3c98">D</b>epot/<b style="color:#1e8a52">H</b>ospital/<b style="color:#2471a3">S</b>helter/<b style="color:#7f8c8d">J</b>unction · size = penalty</span></div><svg id="map"></svg><div class="muted" style="font-size:12px">The map shows the two routes and their neighbouring locations only${r.map.truncated?" (the full graph is too large to draw)":""}; positions come from a force layout, not real coordinates.${cut? " The depot's reachable piece is drawn on the left; the destination cannot be reached.": " The truck follows the cheapest route."} Hover a node or road for details.</div>`;
 }
 function drawMap(r){
   const svg = $("#map"); if(!svg || !r.map) return;
-  const W = svg.clientWidth || 1000, H = 400, N = r.map.nodes, E = r.map.edges, idx = new Map(N.map((n,i) => [n.id,i]));
+  const W = svg.clientWidth || 1000, H = 460, N = r.map.nodes, E = r.map.edges, idx = new Map(N.map((n,i) => [n.id,i]));
   const R1 = r.runs[0].route || [], R2 = r.fewest_route || [];
   const onR1 = new Set(R1), onR2 = new Set(R2);
-  const pos = N.map(() => ({x: W/2 + (Math.random()-.5)*W*.6, y: H/2 + (Math.random()-.5)*H*.6, fix:false}));
+  let seed = 65; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;   // same picture every run
+  const pos = N.map(() => ({x: W/2 + (rnd()-.5)*W*.8, y: H/2 + (rnd()-.5)*H*.8, fix:false}));
   const pin = (path, yy) => path.forEach((v,i) => { const p = pos[idx.get(v)]; p.x = 50 + (W-100) * i / Math.max(1,path.length-1); p.y = yy; p.fix = true; });
   pin(R2, H*0.68); pin(R1, H*0.32);
-  if(!R1.length){ const p = pos[idx.get(0)]; p.x = 60; p.y = H/2; p.fix = true; }
-  for(let it=0; it<350; it++){
+  if(!R1.length){ const p = pos[idx.get(0)]; p.x = 60; p.y = H/2; p.fix = true;
+    const q = pos[idx.get(r.destination)]; if(q){ q.x = W-60; q.y = H/2; q.fix = true; } }
+  // start every other location next to a neighbour already placed (locations arrive in hop order)
+  const nb = N.map(() => []); E.forEach(e => { const a = idx.get(e.u), b = idx.get(e.v); nb[a].push(b); nb[b].push(a); });
+  const placed = pos.map(p => p.fix);
+  for(let i=0;i<N.length;i++){ if(placed[i]) continue; const j = nb[i].find(k => placed[k]);
+    if(j !== undefined){ const ang = rnd()*6.283; pos[i].x = pos[j].x + 40*Math.cos(ang); pos[i].y = pos[j].y + 40*Math.sin(ang); } placed[i] = true; }
+  for(let it=0; it<400; it++){
     const f = pos.map(() => [0,0]);
     for(let i=0;i<N.length;i++) for(let j=i+1;j<N.length;j++){
-      let dx = pos[i].x-pos[j].x, dy = pos[i].y-pos[j].y, d2 = dx*dx+dy*dy+0.01, k = 900/d2;
+      const dx = pos[i].x-pos[j].x, dy = pos[i].y-pos[j].y, d2 = dx*dx+dy*dy+0.01;
+      if(d2 > 160*160) continue; const k = 700/d2;
       f[i][0]+=dx*k; f[i][1]+=dy*k; f[j][0]-=dx*k; f[j][1]-=dy*k; }
-    E.forEach(e => { const a = idx.get(e.u), b = idx.get(e.v), dx = pos[b].x-pos[a].x, dy = pos[b].y-pos[a].y, d = Math.sqrt(dx*dx+dy*dy)+.01, k = (d-45)*0.6;
+    E.forEach(e => { const a = idx.get(e.u), b = idx.get(e.v), dx = pos[b].x-pos[a].x, dy = pos[b].y-pos[a].y, d = Math.sqrt(dx*dx+dy*dy)+.01, k = (d-38)*0.5;
       f[a][0]+=dx/d*k; f[a][1]+=dy/d*k; f[b][0]-=dx/d*k; f[b][1]-=dy/d*k; });
-    const step = 0.9 * (1 - it/350);
-    pos.forEach((p,i) => { if(p.fix) return; p.x += Math.max(-12,Math.min(12,f[i][0]*step*.3)); p.y += Math.max(-12,Math.min(12,f[i][1]*step*.3));
-      p.x = Math.max(14,Math.min(W-14,p.x)); p.y = Math.max(14,Math.min(H-14,p.y)); });
+    const step = 0.9 * (1 - it/400);
+    pos.forEach((p,i) => { if(p.fix) return; f[i][0] += (W/2-p.x)*0.01; f[i][1] += (H/2-p.y)*0.02;
+      p.x += Math.max(-10,Math.min(10,f[i][0]*step*.3)); p.y += Math.max(-10,Math.min(10,f[i][1]*step*.3));
+      p.x = Math.max(16,Math.min(W-16,p.x)); p.y = Math.max(16,Math.min(H-16,p.y)); });
   }
   const onPath = (path, e) => { for(let i=0;i+1<path.length;i++) if((path[i]===e.u&&path[i+1]===e.v)||(path[i]===e.v&&path[i+1]===e.u)) return true; return false; };
-  const col = {D:"#7d3c98",H:"#1e8a52",S:"#2471a3",J:"#95a5a6"};
-  let s = "";
-  E.forEach(e => { const a = pos[idx.get(e.u)], b = pos[idx.get(e.v)], p1 = onPath(R1,e), p2 = onPath(R2,e);
-    const st = e.closed ? `stroke="${css("--bad")}" stroke-dasharray="4 3" stroke-width="1.6"` : p1 ? `stroke="${css("--pri")}" stroke-width="4"` : p2 ? `stroke="${css("--base")}" stroke-width="3.5" stroke-dasharray="7 4"` : `stroke="#c3ccd5" stroke-width="1"`;
-    s += `<line class="e" data-t="road ${e.no}: ${e.u}–${e.v}, ${e.minutes} min${e.closed?" (closed)":""}" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" ${st}/>`;
-    if(p1 && p2) s += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${css("--base")}" stroke-width="1.6" stroke-dasharray="6 5"/>`; });
-  N.forEach((n,i) => { const p = pos[i], key = n.id===0 || n.id===r.destination, rr = 4 + Math.min(6, n.penalty/4) + (key?3:0);
-    s += `<circle class="n" data-t="location ${n.id} (${n.type}), penalty ${n.penalty}${onR1.has(n.id)?", on cheapest route":""}${onR2.has(n.id)?", on fewest-roads route":""}" cx="${p.x}" cy="${p.y}" r="${rr}" fill="${col[n.type]||"#999"}" stroke="#fff" stroke-width="1.5"/>`;
-    if(key || onR1.has(n.id) || onR2.has(n.id)) s += `<text x="${p.x}" y="${p.y-rr-3}" font-size="${key?12:10}" font-weight="${key?700:500}" text-anchor="middle" fill="${css("--ink")}">${n.id===0?"depot 0":n.id===r.destination?"dest "+n.id:n.id}</text>`; });
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = s;
+  const col = {D:"#8e44ad",H:"#27ae60",S:"#2e86de",J:"#95a5a6"}, P = v => pos[idx.get(v)];
+  let back = "", fewest = "", main = "", nodes = "";
+  E.forEach(e => { const a = P(e.u), b = P(e.v), p1 = onPath(R1,e), p2 = onPath(R2,e);
+    const t = `data-t="road ${e.no}: ${e.u}–${e.v}, ${e.minutes} min${e.closed?" (closed)":""}"`;
+    if(e.closed) back += `<line class="e" ${t} x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${css("--bad")}" stroke-dasharray="4 3" stroke-width="1.6"/>`;
+    else if(p2 && !p1) fewest += `<line class="e" ${t} x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${css("--base")}" stroke-width="3.5" stroke-dasharray="8 5"/>`;
+    else if(!p1) back += `<line class="e" ${t} x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${css("--edge")}" stroke-width="1.1"/>`;
+    else if(p2) fewest += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${css("--base")}" stroke-width="3.5" stroke-dasharray="8 5"/>`; });
+  // cheapest route: one segment after another, then the truck drives it
+  const delay = 0.45;
+  for(let i=0;i+1<R1.length;i++){ const a = P(R1[i]), b = P(R1[i+1]), L = Math.hypot(b.x-a.x, b.y-a.y).toFixed(1);
+    main += `<line class="seg e" data-t="cheapest route, step ${i+1}: ${R1[i]} → ${R1[i+1]}" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${css("--pri")}" stroke-width="5" stroke-linecap="round" style="stroke-dasharray:${L};stroke-dashoffset:${L};animation-delay:${(0.5+i*delay).toFixed(2)}s"/>`; }
+  N.forEach((n,i) => { const p = pos[i], key = n.id===0 || n.id===r.destination, rr = 4 + Math.min(6, n.penalty/4) + (key?4:0);
+    nodes += `<circle class="n" data-t="location ${n.id} (${n.type}), penalty ${n.penalty}${onR1.has(n.id)?", on cheapest route":""}${onR2.has(n.id)?", on fewest-roads route":""}" cx="${p.x}" cy="${p.y}" r="${rr}" fill="${col[n.type]||"#999"}" stroke="${css("--panel")}" stroke-width="1.5"/>`;
+    if(key || onR1.has(n.id) || onR2.has(n.id)) nodes += `<text x="${p.x}" y="${p.y-rr-4}" font-size="${key?13:10}" font-weight="${key?700:500}" text-anchor="middle" fill="${css("--ink")}" paint-order="stroke" stroke="${css("--mapbg")}" stroke-width="3">${n.id===0?"depot 0":n.id===r.destination?"destination "+n.id:n.id}</text>`; });
+  let truck = "";
+  if(R1.length > 1){
+    const d = "M" + R1.map(v => P(v).x.toFixed(1) + "," + P(v).y.toFixed(1)).join(" L");
+    const start = (0.5 + (R1.length-1)*delay).toFixed(2);
+    truck = `<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="${start}s" dur="0.2s" fill="freeze"/>
+      <circle r="9" fill="${css("--pri")}" stroke="#fff" stroke-width="2.5"/><circle r="3" fill="#fff"/>
+      <animateMotion path="${d}" begin="${start}s" dur="${Math.max(2.5, R1.length*0.7)}s" repeatCount="indefinite"/></g>`;
+  }
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = `<g class="fade">${back}</g><g class="fade" style="animation-delay:.25s">${fewest}</g>${main}<g class="fade" style="animation-delay:.1s">${nodes}</g>${truck}`;
   svg.querySelectorAll(".n,.e").forEach(el => hoverTip(el, el.dataset.t));
 }
 function viewC(r){
