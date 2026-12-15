@@ -1,171 +1,228 @@
-# LIFELINE relief-command engine - Group 65
+# Lifeline Relief Engine
 
-Hifsa Khattak (24I-2511), Khadija Bhatti (24I-2606), Adina Ahmad (24I-2594), section DS-A.
-Repository: see `repository.txt`. Iteration 1 files are in `data/iteration1/` and `proposal/`.
-Final report: `report.pdf`.
+A decision engine for a disaster-relief command. Every day after a flood, earthquake or cyclone the command has to decide what to load on a truck that is too small, which road to take while roads close in waves, which rescue windows to staff, which alarm to answer first, how to read a noisy radio channel, and where to lay communication cable. Each of those decisions is a classical algorithmic problem. This project solves all six with algorithms written from scratch, runs them together over a simulated seven-day crisis, and measures how they behave as the input grows.
 
-The engine implements decision modules **A, B, C, D, E and F** and the seven-day campaign
-on the LIFELINE master dataset. All core algorithms are written from first principles
-(our own binary heap, merge sort, union-find, KMP, dynamic programs).
+Built as the term project for Design and Analysis of Algorithms at FAST-NUCES Islamabad (fall 2026) by Hifsa Khattak, Khadija Bhatti and Adina Ahmad.
 
-## 1. Setup
+![Seven-day campaign on case 65-48](docs/images/campaign.png)
 
-* Python 3.10 or newer (tested on 3.10 to 3.15).
-* Install the dependencies (only for plots and tests; the engine itself uses the standard library):
+## Contents
 
-  ```
-  py -m pip install -r requirements.txt          (Windows)
-  python3 -m pip install -r requirements.txt     (macOS / Linux)
-  ```
+- [What it does](#what-it-does)
+- [Results](#results)
+- [Getting started](#getting-started)
+- [Usage](#usage)
+- [The web interface](#the-web-interface)
+- [How it works](#how-it-works)
+- [Testing](#testing)
+- [Experiments](#experiments)
+- [Project layout](#project-layout)
+- [Limitations](#limitations)
+- [Team](#team)
 
-* The master dataset is **not** in the repository (342 MB). Download `master_release_v1`
-  from Kaggle (memoshine/lifeline-master-dataset), unzip it and put the CSV files in
-  `data/master/` (or pass `--data DIR`, or set the environment variable `LIFELINE_DATA`).
-  Version and SHA-256 checksums: `data/DATASET.md`. The first run builds a small index
-  (`data/master/.lifeline_index.json`, about 10 seconds).
+## What it does
 
-All commands below are run from the repository root. On Windows use `py` instead of
-`python3`. The package lives in `src/`, so either `cd src` first or set `PYTHONPATH=src`.
+The engine has six decision modules. Each one has a primary algorithm with a correctness guarantee and a baseline (a common rule of thumb or a slower exact method), so every result can be compared against something.
 
-## 2. Run commands
-
-| What | Command |
-|---|---|
-| **The project (campaign on the documented cases)** | `cd src` then `python3 -m lifeline campaigns` |
-| Campaign on one case, with the baseline comparison | `python3 -m lifeline campaign --case 65-48 --compare` |
-| The deliberately difficult scenario | `python3 -m lifeline scenario` |
-| One module on one case | `python3 -m lifeline solve --module A --case 65-47` |
-| The group's sample of a tier (seed 65) | `python3 -m lifeline sample --tier L --n 3` |
-| All tests | `python3 -m pytest tests` (from the repository root) |
-| Fault-injection tests | `python3 tests/fault_injection/run_faults.py` |
-| List the experiments | `python3 -m lifeline.experiments.run --list` |
-| Run one experiment | `python3 -m lifeline.experiments.run --experiment A_knapsack` |
-| Combine results, fits, plots | `python3 -m lifeline.experiments.analyze` |
-| **Interface (bonus, Section 11)** | `cd src` then `python3 -m lifeline.ui` and open http://127.0.0.1:8765 (`--port 8766` if busy) |
-
-Seeds: the only randomness is the synthetic networks of experiments B and F, seeded with
-the group seed 65 (`random.Random("LIFELINE-net|65|V")`). Samples use positions
-65 mod 7 = 2, 9, 16, ... of each tier in master order (Section 4.3).
-
-## 3. Code structure
-
-| Folder / file | Role |
-|---|---|
-| `src/lifeline/data.py` | **Data loader**: indexed reading of the master CSVs, one case at a time; samples |
-| `src/lifeline/validation.py` | **Validation layer**: every module checks its input and raises `InvalidInput` |
-| `src/lifeline/structures.py` | Binary heap, merge sort, union-find, operation counters |
-| `src/lifeline/modules/` | **Decision modules**: `inventory` (A), `routes` (B), `scheduling` (C), `alarms` (D), `radio` (E), `cable` (F) |
-| `src/lifeline/campaign.py`, `__main__.py` | **Campaign coordinator** and command-line interface |
-| `src/lifeline/ui/` | **Interface (bonus)**: local web server (standard library only) and one page: case loader, modules A-F side by side with their baselines, route map, seven-day campaign, experiment fits and plots |
-| `src/lifeline/experiments/` | Experiment inputs (samples, pools, synthetic graphs), measurement, analysis, plots |
-| `tests/` | Unit, integration, reference, malformed-input, trap and fault-injection tests |
-| `results/` | `results.csv`, `fits.csv`, `comparison.md`, `hardware.md`, plots, campaign outputs, fault-injection output |
-| `prediction_log.md` | Predictions written and committed before every experiment round |
-
-## 4. Problem definitions
-
-Notation as in Section 4.4: n elements, m pattern length or events, V locations, E roads,
-W capacity. The step u -> v costs minutes(u, v) + penalty(v). Ratios are compared exactly by
-cross-multiplication. Every ordering breaks ties by id ascending.
-
-| Module | Input | Output and objective | Primary (time) | Baseline (time) |
+| Module | Decision | Problem | Primary | Baseline |
 |---|---|---|---|---|
-| **A** Relief inventory | n crates (weight, value after the day's multipliers), capacity W | a set of crates, total weight <= W, maximum total value | DP over capacity, O(nW) | greedy by value/weight, O(n log n) |
-| **B** Route planning | V, E, source HQ, today's blocked roads | cheapest route and cost, or no route; reachable set; fewest-roads route | Dijkstra with binary heap, O((V+E) log V); BFS O(V+E) | Bellman-Ford, O(VE); fewest-roads route as rule of thumb |
-| **C** Rescue scheduling | n windows [start, finish), value | (a) most compatible windows; (b) most total value (touching = compatible) | (a) earliest-finish greedy O(n log n); (b) weighted DP + binary search O(n log n) | (a) earliest-start greedy; (b) DP with linear scan O(n^2), highest-value greedy |
-| **D** Emergency queue | n alarms (tick, priority) | release order, one per tick, most urgent present first | binary heap, O(n log n) | linear scan of pending alarms, O(n * pending) |
-| **E** Radio logs | log of n symbols, phrase of m; reports a, b | all start positions (overlaps); edit distance + script; minimum prefix-free code | KMP O(n+m); full DP + traceback O(\|a\|\|b\|); Huffman O(n + s log s) | naive O(nm); two-row DP (distance only); Shannon-Fano |
-| **F** Network planning | V, E, cable cost, today's blocked roads | roads linking every location reachable from the HQ, minimum total cable | Prim from the HQ with binary heap, O(E log V) | Kruskal with merge sort and union-find, O(E log E) |
+| A | What goes on the truck | 0/1 knapsack | Dynamic programming, O(nW) | Greedy by value per kg |
+| B | Which route to drive today | Shortest paths with node penalties, reachability | Dijkstra with a binary heap, O((V+E) log V) | Bellman-Ford; fewest-roads route (BFS) |
+| C | Which rescue windows to staff | Interval scheduling and weighted interval scheduling | Earliest-finish greedy; DP with binary search, O(n log n) | Earliest-start greedy; DP with linear scan, O(n²) |
+| D | Which alarm to answer first | Priority queue over time | Binary heap, O(n log n) | Linear scan, O(n × backlog) |
+| E | Search, compare and compress radio logs | Pattern matching, edit distance, prefix-free coding | KMP; edit-distance DP with edit script; Huffman | Naive search; two-row DP; Shannon-Fano |
+| F | Where to lay cable | Minimum spanning tree of the reachable network | Prim with a binary heap | Kruskal with union-find |
 
-Infeasible situations are reported, never hidden: an unreachable destination gives
-"no route" and the trip is skipped; crates heavier than the remaining capacity are not
-loaded; an empty queue releases nothing; invalid input raises `InvalidInput` with the
-module and the reason.
+A campaign coordinator runs five of these modules (A, B, C, D, F) across seven days. Each day changes the world: a storm slows every road, a food shortage raises the value of food crates, a flood closes every wave of roads, and on the last day the truck is not loaded at all. After every decision the coordinator checks the answer independently (open roads only, weight within capacity, compatible windows, correct alarm order, a spanning cable tree), so a wrong answer cannot pass silently.
 
-## 5. Operation counts (Section 7.3)
+The binary heap, merge sort and union-find are our own implementations. No library algorithm is used inside any measured code.
 
-The `ops` column of `results.csv` holds one count per family; the `note` column holds all
-counters of the run. Preprocessing is counted separately (KMP table, sorting).
+## Results
 
-| Experiment | Family | What `ops` counts |
+A few numbers from the runs in [`results/`](results):
+
+- **Routing.** On trap case 65-48 the route with the fewest roads costs 128. Dijkstra finds a four-road route that costs 6.
+- **Loading.** On trap case 65-47 the value-per-kg greedy loads a value of 110. The DP loads 200 into the same 40 kg.
+- **Alarm queue.** At 32,000 alarms the heap takes 0.62 s and the linear scan 32.6 s, a factor of 52. The fitted growth exponents are 1.12 and 2.03.
+- **Pattern search.** On a near-miss radio log, naive search makes 9.9 times more comparisons than KMP and runs 8.6 times slower. On ordinary logs the two are equal.
+- **Campaign.** Six seven-day campaigns, from small cases to a 1,200-location network: zero violated checks, and the primary algorithms never did worse than the baselines.
+
+Two results went against the textbook. Bellman-Ford beat Dijkstra on random graphs, because early stopping ended it after 5 to 9 passes and heap operations are expensive in Python. Kruskal beat Prim on time, operation count and memory. Both are explained in the [report](report.pdf). We still recommend Dijkstra for its guarantee on every map, and we recommend Kruskal over Prim.
+
+![Alarm queue: binary heap against linear scan](results/plots/D_queue_time.png)
+
+## Getting started
+
+You need Python 3.10 or newer. The engine itself uses only the standard library; matplotlib is used for the plots and pytest for the tests.
+
+```bash
+git clone https://github.com/hifsakhattak/lifeline-relief-engine.git
+cd lifeline-relief-engine
+python3 -m pip install -r requirements.txt
+```
+
+The data is not stored in this repository because it is 342 MB. Download the LIFELINE master dataset (release `master_release_v1`) from [Kaggle](https://www.kaggle.com/datasets/memoshine/lifeline-master-dataset) and put its 20 CSV files in `data/master/`. You can check them against the SHA-256 checksums in [`data/DATASET.md`](data/DATASET.md). The first run builds a small index of the files, which takes about ten seconds; later runs start immediately.
+
+On Windows, use `py` wherever these instructions say `python3`.
+
+## Usage
+
+The program runs from the `src` folder.
+
+```bash
+cd src
+python3 -m lifeline campaign --case 65-48 --compare
+```
+
+This plays the seven days on case 65-48 with the primary algorithms, then again with the baselines, and prints both side by side. Day 1 looks like this:
+
+```
+Day 1 - Normal: destination 2, 0 roads closed, 1969 locations reachable
+  Route : 0 -> 3 -> 4 -> 5 -> 2  cost 6
+  Load  : 303 crates, value 19117, weight 2105/2105
+  Windows: 29 of 939 available staffed, value 2223
+  Alarms: 2140 released (first [2, 3, 4, 8, 9]), max backlog 544, mean wait 264.24 ticks (priority 9-10: 0.07)
+  Cable : 1968 roads, total 72629, linking 1969 locations
+  [OK] route uses open roads, HQ to destination, cost re-added
+  [OK] load weight <= capacity, value re-added
+  [OK] windows compatible and available
+  [OK] alarms: one per tick, most urgent present
+  [OK] cable links every reachable location
+```
+
+Other commands:
+
+| Command | What it does |
+|---|---|
+| `python3 -m lifeline scenario` | The deliberately difficult scenario: two trap cases and a corridor that gets cut off |
+| `python3 -m lifeline solve --module A --case 65-47` | One module (A to F) on one case, primary and baseline |
+| `python3 -m lifeline campaigns` | The campaign on all six documented cases, written to `results/campaign` |
+| `python3 -m lifeline sample --tier L --n 3` | The group's sample of a tier (seed 65) |
+| `python3 -m lifeline.ui` | The web interface |
+| `python3 -m lifeline.experiments.run --list` | The ten experiments and their sizes |
+| `python3 -m lifeline.experiments.analyze` | Rebuild `results.csv`, the fits and the plots from the raw measurements |
+
+If the destination is cut off, the engine says so and skips the trip instead of returning a route that does not exist. Invalid input (a crate with zero weight, a road to a missing location, a window that ends before it starts) is rejected with a message naming the module and the reason.
+
+## The web interface
+
+```bash
+cd src
+python3 -m lifeline.ui
+```
+
+This starts a small local server at http://127.0.0.1:8765 and opens it in the browser. It runs only on your machine. The page calls the same Python functions as the command line through a JSON API; the browser only draws the results.
+
+From the page you can load any case, run each module next to its baseline, replay the seven-day campaign one day at a time, and browse the experiment fits and plots. Module B draws the route on a map: the cheapest route in blue with a truck moving along it, the fewest-roads route dashed in orange, and closed roads in red. The dataset has no coordinates, so the map uses a force-directed layout with a fixed seed.
+
+![Route planning on case 65-48](docs/images/route-map.png)
+
+![Experiment fits in the dark theme](docs/images/experiments-dark.png)
+
+## How it works
+
+```
+master dataset (20 CSV files)
+        |
+   data.py            indexes each file by byte offset, loads one case at a time
+        |
+   validation.py      rejects malformed input before any module sees it
+        |
+   modules/           inventory (A), routes (B), scheduling (C), alarms (D), radio (E), cable (F)
+        |             all built on structures.py: binary heap, merge sort, union-find
+        |
+   campaign.py        seven days, five modules, every decision re-checked
+   experiments/       timing, memory and growth fits
+   ui/                local web interface
+```
+
+Some details worth knowing:
+
+- **The loader** never reads a whole file per case. It scans each CSV once, records the byte range of every case's rows, caches that index, and then seeks straight to the case it needs.
+- **Costs are directed.** Driving from u to v costs the road's minutes plus the risk penalty of v, the place you arrive at, so the two directions of one road can cost different amounts.
+- **Ties are broken by id everywhere**, so every run produces exactly the same output.
+- **Ratios are compared exactly** by cross-multiplication, never as floating-point numbers.
+- **Infeasible is not invalid.** "No route", "nothing fits" and "no alarm waiting" are normal results; only malformed input raises an error.
+
+[`docs/course-submission.md`](docs/course-submission.md) has the full problem definitions, the operation counted by each experiment, the design decisions, and the recommendation for each module.
+
+## Testing
+
+```bash
+python3 -m pytest -q tests      # from the repository root: 281 passed
+```
+
+The suite checks each algorithm against a slow but obviously correct reference on small random inputs (brute-force knapsack and scheduling, Floyd-Warshall, a recursive edit distance, a brute-force spanning tree), against the optima published in the dataset for the small cases, against malformed input, on the trap cases, and end to end through the campaign and the web interface. The reference implementations live separately in `tests/reference.py`.
+
+To check that the tests actually catch mistakes, `tests/fault_injection/run_faults.py` plants five realistic bugs one at a time and runs the suite against each:
+
+| Planted bug | Module | Tests that fail |
 |---|---|---|
-| A_knapsack | Selection and tabulation | DP: table cells computed. Greedy: items examined + sort key comparisons |
-| B_routes | Map exploration | Dijkstra: edges examined. Bellman-Ford: relaxations attempted (edges examined per pass) |
-| C_count, C_value | Ordering + tabulation | sort key comparisons + binary/linear search steps + DP table cells (+ windows examined) |
-| D_queue | Queues | key comparisons (heap sift comparisons, or scan comparisons) |
-| E_search, E_search_nearmiss | String matching | character comparisons (KMP table entries and its own comparisons in the note) |
-| E_edit | Tabulation | table cells computed |
-| E_code | Ordering / queues | symbols counted + heap or sort key comparisons (+ Shannon-Fano split evaluations) |
-| F_cable | Cable layout | edges examined + heap / sort key comparisons + union-find find steps |
+| Knapsack loop stops one cell early, so an exact fit is lost | A | 13 |
+| Alarms with equal urgency released in the wrong order | D | 38 |
+| A window that finishes before it starts is accepted | C | 3 |
+| KMP restarts after a match, so overlapping matches are lost | E | 6 |
+| The penalty is charged for the location you leave, not the one you reach | B | 28 |
 
-Element moves (a swap counts as 2), heap pushes and pops, unions and nodes visited are in the note.
+All five are caught.
 
-## 6. Choices of the proposal: retained or changed
+## Experiments
 
-| Proposal choice | Status | Reason |
-|---|---|---|
-| Modules A to I | **Changed: A to F implemented**; G, H, I dropped | One week for Iteration 2; the statement requires at least four modules. A-D are the modules the campaign needs every day, E and F give each member two modules |
-| A: DP primary, ratio greedy baseline | Retained | Exhaustive search kept as the tier-S reference test only |
-| B: Dijkstra (heap) + BFS, Bellman-Ford baseline | Retained | Our own heap instead of a library one (first principles) |
-| C: earliest-finish greedy; weighted DP + binary search; value greedy | Retained, **baseline added** | Earliest-start greedy added as a baseline for (a) that scales; exhaustive search kept as the tier-S reference test; the O(n^2) DP (a proposal candidate) added as exact baseline for (b) |
-| D: heap vs linear scan | Retained | |
-| E: KMP vs naive; edit DP with traceback; Huffman vs Shannon-Fano | Retained, **baseline added** | The proposal named no baseline for the edit distance: the two-row DP (distance only, O(\|b\|) memory) is used; Hirschberg not implemented |
-| F: Prim vs Kruskal | Retained | |
+Each module was measured at six input sizes, each double the previous, with the primary algorithm and its baseline on identical inputs. Every (algorithm, size) pair runs in its own process. After one discarded warm-up, the median of five timed runs is recorded along with its interquartile range, and one more run under `tracemalloc` gives the peak memory. Growth is estimated with a least-squares fit on log-log axes, reported with a 95% confidence interval, R², and the error of predicting the largest size from the other five.
 
-Other documented decisions: a pooled crate instance gets capacity floor(0.4 x total weight)
-(the master data defines capacity per case only); "wave i" is the i-th wave in wave_no order,
-so cases that number waves from 0 or from 1 behave the same; synthetic networks have
-E = 2.5 V and cable costs uniform 1..100 (not defined in Section 4.3).
-
-## 7. Experiments (Section 7.3)
-
-Each module is measured on six sizes, each double the previous, primary against
-baseline on identical inputs. Inputs come from the master dataset (samples and pools of
-consecutive cases, Section 4.3) or from synthetic connected graphs for B and F. One
-discarded warm-up, then the median of 5 runs with the interquartile range,
-single-threaded, input building excluded; memory is the tracemalloc peak of one extra run.
-A run over 5 minutes is DNF (`run.py`), and `analyze.py` predicts the missing points from
-the fit. Growth: least-squares fit on log-log axes with the slope, its 95% confidence
-interval, R^2 and the relative error of predicting the largest size from the others.
-Where each experiment ran: `results/hardware.md`.
-
-## 8. Recommendation for the lead designer (Section 7.5)
-
-Evidence: `results/raw/*.csv` (one file per experiment, with the machine in the matching
-`.environment.json`), the prediction log, and the tests. Times are medians of 5 runs.
-
-| Module | We would ship | Evidence (our measurements) | Assumption it depends on | When it would be wrong, and the measurement that would show it |
+| Experiment | Largest input | Primary slope | Baseline slope | Time at largest size (primary / baseline) |
 |---|---|---|---|---|
-| **A** Inventory | Knapsack DP | Always exact; 0.69 s and 11.3 MB at n = 1600 crates (W = 6,780). The ratio greedy was 200x faster and within 0.015 % here, but on our trap case 65-47 it loads 110 instead of 200 (`tests/test_dataset.py`) | n x W stays moderate: work and memory grow with n x W (measured slope 2.05) | If weights were recorded in finer units (e.g. grams), W and the table grow 1000x: time and memory of `knapsack_dp` against W would show it; then use the greedy for very large days |
-| **B** Routes | Dijkstra (own heap) | Correct on every test (equal to Bellman-Ford and Floyd); 0.053 s at V = 16000. Bellman-Ford was faster here (0.038 s) only because it stopped after 9 passes | Costs are never negative (minutes + penalty >= 0, enforced by validation) | Bellman-Ford's advantage disappears on long chains of roads (up to V passes, V x E work): the `passes` count in `B_routes.csv` on such maps would show it. Dijkstra would be wrong only if negative costs were allowed |
-| **C** Scheduling | Earliest-finish greedy (count) and binary-search DP (value) | Earliest finish found 465 windows at n = 8000, earliest start only 185, in the same time. The DP gave the optimum (29,536) and was the fastest value method (0.021 s vs 0.025 s greedy, 0.164 s linear scan); the value greedy got only 60-73 % | Windows are known for the whole day in advance | If windows arrived during the day (online), neither applies as is; the linear-scan steps in `C_value.csv` (27x binary search at n = 8000) show how overlap density drives the cost |
-| **F** Cable | Kruskal (merge sort + union-find) | Same total cable as Prim at every size; 1.4x faster (0.082 s vs 0.116 s at V = 16000), 1.85x fewer operations, less memory (7.3 MB vs 10.1 MB). The campaign still runs Prim, chosen before these measurements | Most locations are reachable, so building the reachable set first costs little | On days when blocked roads cut the network into small pieces, Prim only touches the HQ's piece while Kruskal still scans all roads: compare both on campaign days with many closures |
-|| **D** Queue | Binary heap (own) | 0.62 s vs 32.6 s for the linear scan at 32,000 alarms (52x faster); 914,667 vs 172,480,802 comparisons; fitted slopes 1.12 vs 2.03 (`D_queue`) | Alarms arrive faster than one per tick on busy days, so a backlog builds up (peak 11,246 waiting alarms here) | On quiet days with only a few waiting alarms the simple scan is just as fast: the `max_backlog` value in `D_queue.csv` shows it; below a few dozen waiting alarms the choice no longer matters |
-| **E** Radio logs | KMP for search, full DP with edit script for reports, Huffman for the compact code | Ordinary logs: KMP and naive equal (0.082 s vs 0.090 s at 320,000 symbols); near-miss case 65-49: KMP 8.6x faster (0.033 s vs 0.281 s, 125,444 vs 1,237,687 comparisons, `E_search_nearmiss`). Edit: both 2.08 s at 2,048 symbols, but 150.7 MB vs 0.16 MB (`E_edit`). Huffman 1,535,449 bits vs Shannon-Fano 1,537,193 at 320,000 symbols (`E_code`) | Reports stay a few thousand symbols long; phrases are short compared with the log | Much longer reports: the full table needs about 36 bytes per cell, so 20,000-symbol reports would need about 14 GB. `mem_bytes` in `E_edit.csv` (4x per doubling) shows it coming; then use the two-row version (distance only) |
+| Knapsack | 1,600 crates | 2.17 | 1.18 | 0.69 s / 0.0035 s |
+| Routes | 16,000 locations | 1.15 | 1.22 | 0.053 s / 0.038 s |
+| Window count | 8,000 windows | 1.13 | 1.17 | 0.012 s / 0.013 s |
+| Window value | 8,000 windows | 1.20 | 1.52 | 0.021 s / 0.164 s |
+| Alarm queue | 32,000 alarms | 1.12 | 2.03 | 0.62 s / 32.6 s |
+| Pattern search | 320,000 symbols | 0.94 | 0.94 | 0.082 s / 0.090 s |
+| Near-miss search | 64,000 symbols | 0.98 | 0.98 | 0.033 s / 0.281 s |
+| Edit distance | 2,048 symbols | 2.13 | 2.02 | 2.08 s / 2.08 s (150.7 MB / 0.16 MB) |
+| Coding | 320,000 symbols | 0.95 | 0.92 | 0.064 s / 0.054 s |
+| Cable | 16,000 locations | 1.14 | 1.09 | 0.116 s / 0.082 s |
 
-**The three failure modes of the whole engine that worry us most (ranked):**
-1. **Knapsack cost on heavy days.** Module A is the only part whose work grows with the
-   capacity value itself (n x W), not just the number of items. A large capacity or a
-   finer weight unit would make the daily load slow and memory-hungry long before any
-   other module struggles.
-2. **Blocked roads that cut off destinations.** When the day's closures disconnect the HQ
-   from a destination (case 65-04, days 6 and 7), the engine correctly reports "no route"
-   and skips the trip, but relief does not arrive. The engine detects this; it cannot fix
-   it.
-3. **Our test inputs may not look like real operations.** The B and F results come from
-   synthetic random networks (E = 2.5V) and pooled master cases; the measured advantage
-   of Bellman-Ford and Kruskal depends on that structure. Real maps with long corridors or
-   much denser days could change which algorithm is faster, though not which is correct.
+Before each round of experiments, the member running it committed numerical predictions to [`prediction_log.md`](prediction_log.md), then recorded afterwards what matched, what missed and why. Measurements from three different laptops are compared only within an experiment; see [`results/hardware.md`](results/hardware.md).
 
-## 9. Known limitations
+## Project layout
 
-* Pure Python: absolute times are much slower than compiled code; comparisons between
-  algorithms on the same machine are what the experiments are for.
-* Module A keeps one byte per (crate, capacity) to rebuild the chosen set: memory O(nW).
-* The full "most urgent alarm present" check in the campaign is O(n^2) and only runs for
-  up to 1,500 alarms; larger days use a structural check (one per tick, never before arrival).
-* Memory is measured with tracemalloc (Python allocations only).
-* The campaign uses modules A, B, C, D and F; module E is evaluated on its own.
-* Modules G, H and I of the proposal are not implemented.
-* The interface runs on this computer only (127.0.0.1). Its route map draws the two routes and their
-  neighbourhood with a force layout: the dataset has no coordinates, so positions are not geography.
+```
+src/lifeline/
+  data.py              dataset loader and index
+  validation.py        input checks
+  structures.py        binary heap, merge sort, union-find, operation counters
+  modules/             the six decision modules
+  campaign.py          seven-day campaign coordinator
+  __main__.py          command-line interface
+  experiments/         input generation, timing, analysis and plots
+  ui/                  local web interface (server, JSON API, page)
+tests/                 281 tests, reference implementations, fault injection
+results/               results.csv, growth fits, comparison tables, plots, campaign outputs
+data/                  dataset version and checksums; the first-phase case generator and validator
+docs/                  full design notes from the course submission, screenshots
+report.pdf             final report
+prediction_log.md      predictions written before each experiment
+```
+
+In the first phase of the course each group generated 50 disaster cases for a shared dataset. Our generator and validator are in [`data/iteration1`](data/iteration1): the generator builds every case from a fixed seed and plants a known optimum in the small ones, and the validator recomputes each claim with a different method.
+
+## Limitations
+
+- Everything is pure Python, so absolute times are far slower than compiled code. The experiments are about growth and relative speed, not raw performance.
+- The knapsack DP needs memory proportional to the number of crates times the capacity. With much finer weight units it would become the bottleneck first.
+- The road networks for the routing and cable experiments are synthetic random graphs, because cases cannot be joined into one connected network. Real maps with long corridors could change which algorithm is faster, though not which is correct.
+- The campaign uses five of the six modules. Radio-log analysis (E) runs on its own.
+- The map in the interface uses a force layout, not real geography.
+
+## Team
+
+| Member | Main work |
+|---|---|
+| Hifsa Khattak | Route planning (B), cable layout (F), validation layer, campaign coordinator and command line, experiment harness, web interface |
+| Khadija Bhatti | Data structures, data loader, alarm queue (D), radio logs (E), combining results and plots |
+| Adina Ahmad | Truck loading (A), rescue scheduling (C) and their reference tests, the recommendation |
+
+Every member ran their own experiments and committed their own work, which the commit history shows. The full work division is in the [report](report.pdf).
+
+The LIFELINE problem setting and the master dataset were provided by the course.
